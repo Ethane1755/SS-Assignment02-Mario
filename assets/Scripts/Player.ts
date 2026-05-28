@@ -1,5 +1,4 @@
-import GameMgr from "./GameMgr";
-
+// @ts-nocheck
 const { ccclass, property } = cc._decorator;
 
 @ccclass
@@ -45,7 +44,6 @@ export default class Player extends cc.Component {
 
     fallDown: boolean = false;
 
-    private anim: cc.Animation = null;
     private rb: cc.RigidBody = null;
     private conveyorFactor: number = 1;
     private movingLeft: boolean = false;
@@ -56,6 +54,10 @@ export default class Player extends cc.Component {
     private jumpHoldTimer: number = 0;
     private invincibleTime: number = 0;
     private poweredUp: boolean = false;
+    private starTime: number = 0;
+    private starFlashTimer: number = 0;
+    private facingDir: number = 1;
+    private visualScale: number = 1;
     private rebornPos: cc.Vec2 = cc.v2(-120, -120);
     private minX: number = -99999;
     private maxX: number = 99999;
@@ -71,11 +73,19 @@ export default class Player extends cc.Component {
     private readonly BIG_WALK_FRAMES = ['mario_big_10', 'mario_big_11', 'mario_big_12'];
     private readonly BIG_IDLE_FRAME = 'mario_big_0';
     private readonly BIG_JUMP_FRAME = 'mario_big_1';
+    private readonly STAR_FLASH_COLORS = [
+        new cc.Color(255, 255, 255, 255),
+        new cc.Color(255, 244, 92, 255),
+        new cc.Color(120, 255, 255, 255),
+        new cc.Color(255, 140, 220, 255),
+    ];
 
     start() {
-        this.anim = this.getComponent(cc.Animation);
         this.rb = this.getComponent(cc.RigidBody);
         this.spriteComp = this.getComponent(cc.Sprite);
+        if (this.spriteComp) {
+            this.spriteComp.sizeMode = cc.Sprite.SizeMode.RAW;
+        }
         cc.systemEvent.on(cc.SystemEvent.EventType.KEY_DOWN, this.onKeyDown, this);
         cc.systemEvent.on(cc.SystemEvent.EventType.KEY_UP, this.onKeyUp, this);
 
@@ -100,14 +110,18 @@ export default class Player extends cc.Component {
 
     update(dt: number) {
         this.invincibleTime = Math.max(0, this.invincibleTime - dt);
+        this.starTime = Math.max(0, this.starTime - dt);
 
         const isHit = this.raycastTestAtOffset(12) || this.raycastTestAtOffset(-12);
         this.fallDown = !isHit;
 
         const moveDir = (this.movingRight ? 1 : 0) - (this.movingLeft ? 1 : 0);
         if (moveDir !== 0) {
-            this.node.scaleX = moveDir >= 0 ? 1 : -1;
+            this.facingDir = moveDir >= 0 ? 1 : -1;
         }
+        this.node.scaleX = this.facingDir * this.visualScale;
+        this.node.scaleY = this.visualScale;
+        this.updateStarVisual(dt);
 
         let vx = this.rb.linearVelocity.x;
         const targetSpeed = (this.runHeld ? this.runSpeed : this.playerSpeed) * moveDir;
@@ -169,20 +183,16 @@ export default class Player extends cc.Component {
     reborn() {
         this.node.position = this.rebornPos;
         this.rb.linearVelocity = cc.v2();
+        // Do NOT clear movingLeft/movingRight/runHeld — they mirror physical
+        // keyboard state. Clearing them while a key is held would leave Mario
+        // frozen because no new keyDown event fires for an already-held key.
         this.poweredUp = false;
-        this.node.scale = 1;
+        this.starTime = 0;
+        this.conveyorFactor = 1;
+        this.refreshForm();
         this.invincibleTime = 1.2;
         this.jumpHeld = false;
         this.wantJump = false;
-    }
-
-    playerJump(velocity: number) {
-        if (!this.fallDown) {
-            this.rb.linearVelocity = cc.v2(this.rb.linearVelocity.x, velocity);
-            if (this.jumpSound) {
-                cc.audioEngine.playEffect(this.jumpSound, false);
-            }
-        }
     }
 
     playerDie() {
@@ -194,14 +204,33 @@ export default class Player extends cc.Component {
             cc.log('[Player] applyMushroomBuff -> poweredUp=true, switching to mario_big');
         }
         this.poweredUp = true;
-        this.node.scale = 1;
-        if (this.spriteComp && this.marioBigAtlas) {
-            this.spriteComp.spriteFrame = this.marioBigAtlas.getSpriteFrame(this.BIG_IDLE_FRAME);
+        this.refreshForm();
+    }
+
+    grantStarPower(seconds: number) {
+        this.starTime = Math.max(this.starTime, seconds);
+        this.invincibleTime = Math.max(this.invincibleTime, seconds);
+        this.refreshForm();
+    }
+
+    applyTempSizeBuff(scale: number, duration: number) {
+        if (this.debugCollisionLogs) {
+            cc.log(`[Player] applyTempSizeBuff scale=${scale} duration=${duration}`);
+        }
+        this.node.scale = scale;
+        this.unschedule(this.revertTempSize);
+        this.scheduleOnce(this.revertTempSize, duration);
+    }
+
+    private revertTempSize() {
+        this.node.scale = this.poweredUp ? 1 : 1;
+        if (this.debugCollisionLogs) {
+            cc.log('[Player] revertTempSize -> scale restored');
         }
     }
 
     canBreakBrick(): boolean {
-        return this.poweredUp;
+        return this.poweredUp || this.starTime > 0;
     }
 
     takeHit(): boolean {
@@ -218,7 +247,7 @@ export default class Player extends cc.Component {
 
         if (this.poweredUp) {
             this.poweredUp = false;
-            this.node.scale = 1;
+            this.refreshForm();
             this.invincibleTime = 1;
             if (this.spriteComp && this.marioSmallAtlas) {
                 this.spriteComp.spriteFrame = this.marioSmallAtlas.getSpriteFrame(this.SMALL_IDLE_FRAME);
@@ -234,10 +263,6 @@ export default class Player extends cc.Component {
             cc.log("[Player] takeHit -> life should be reduced");
         }
         return true;
-    }
-
-    canTakeDamage(): boolean {
-        return this.invincibleTime <= 0;
     }
 
     grantInvincible(seconds: number) {
@@ -257,14 +282,14 @@ export default class Player extends cc.Component {
     }
 
     private raycastTestAtOffset(offsetX: number): boolean {
-        let point = this.node.position;
+        let point = cc.v2(this.node.x, this.node.y);
         point.addSelf(cc.v2(offsetX, 2));
         point = this.node.parent.convertToWorldSpaceAR(point);
         return this.raycastTest(point, cc.v2(0, -6));
     }
 
     private raycastTest(start: cc.Vec2, direction: cc.Vec2): boolean {
-        const mgr = this.gameMgr.getComponent(GameMgr);
+        const mgr: any = this.gameMgr.getComponent('GameMgr');
         const result = mgr.physicManager.rayCast(start, start.add(direction), cc.RayCastType.AllClosest);
         for (let i = 0; i < result.length; i++) {
             if (result[i].collider.node !== this.node) {
@@ -307,12 +332,13 @@ export default class Player extends cc.Component {
     }
 
     private playerAnimation(dt: number) {
-        const atlas = this.poweredUp ? this.marioBigAtlas : this.marioSmallAtlas;
+        const isBigForm = this.poweredUp || this.starTime > 0;
+        const atlas = isBigForm ? this.marioBigAtlas : this.marioSmallAtlas;
         if (!atlas || !this.spriteComp) return;
 
-        const idleFrame = this.poweredUp ? this.BIG_IDLE_FRAME : this.SMALL_IDLE_FRAME;
-        const jumpFrame = this.poweredUp ? this.BIG_JUMP_FRAME : this.SMALL_JUMP_FRAME;
-        const walkFrames = this.poweredUp ? this.BIG_WALK_FRAMES : this.SMALL_WALK_FRAMES;
+        const idleFrame = isBigForm ? this.BIG_IDLE_FRAME : this.SMALL_IDLE_FRAME;
+        const jumpFrame = isBigForm ? this.BIG_JUMP_FRAME : this.SMALL_JUMP_FRAME;
+        const walkFrames = isBigForm ? this.BIG_WALK_FRAMES : this.SMALL_WALK_FRAMES;
 
         const effectNode = this.node.getChildByName('effect');
         if (effectNode) effectNode.active = false;
@@ -338,6 +364,35 @@ export default class Player extends cc.Component {
             this.walkAnimIdx = (this.walkAnimIdx + 1) % walkFrames.length;
             const f = atlas.getSpriteFrame(walkFrames[this.walkAnimIdx]);
             if (f) this.spriteComp.spriteFrame = f;
+        }
+    }
+
+    private refreshForm() {
+        const isBigForm = this.poweredUp || this.starTime > 0;
+        this.visualScale = isBigForm ? 1.45 : 1;
+        this.node.scaleX = this.facingDir * this.visualScale;
+        this.node.scaleY = this.visualScale;
+        if (!this.spriteComp) {
+            return;
+        }
+        if (isBigForm && this.marioBigAtlas) {
+            this.spriteComp.spriteFrame = this.marioBigAtlas.getSpriteFrame(this.BIG_IDLE_FRAME);
+        } else if (!isBigForm && this.marioSmallAtlas) {
+            this.spriteComp.spriteFrame = this.marioSmallAtlas.getSpriteFrame(this.SMALL_IDLE_FRAME);
+        }
+    }
+
+    private updateStarVisual(dt: number) {
+        if (!this.spriteComp) {
+            return;
+        }
+        if (this.starTime > 0) {
+            this.starFlashTimer += dt;
+            const idx = Math.floor(this.starFlashTimer / 0.08) % this.STAR_FLASH_COLORS.length;
+            this.node.color = this.STAR_FLASH_COLORS[idx];
+        } else {
+            this.starFlashTimer = 0;
+            this.node.color = cc.Color.WHITE;
         }
     }
 }

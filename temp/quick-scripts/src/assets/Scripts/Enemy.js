@@ -56,7 +56,28 @@ var Enemy = /** @class */ (function (_super) {
         if (this.spriteComp && this.deadFrame) {
             this.spriteComp.spriteFrame = this.deadFrame;
         }
-        this.node.runAction(cc.sequence(cc.delayTime(0.3), cc.callFunc(function () { return _this.node.destroy(); })));
+        this.node.runAction(cc.sequence(cc.delayTime(0.3), cc.callFunc(function () { _this.node.active = false; })));
+    };
+    Enemy.prototype.resetState = function () {
+        if (!cc.isValid(this.node))
+            return;
+        this.node.stopAllActions();
+        this.dead = false;
+        this.node.active = true;
+        if (this.rb) {
+            this.rb.linearVelocity = cc.v2();
+        }
+        var col = this.getComponent(cc.PhysicsBoxCollider);
+        if (col) {
+            col.enabled = true;
+        }
+        this.dir = Math.random() > 0.5 ? 1 : -1;
+        this.unschedule(this.advanceWalkFrame);
+        this.walkIdx = 0;
+        if (this.spriteComp && this.walkFrames.length > 0 && this.walkFrames[0]) {
+            this.spriteComp.spriteFrame = this.walkFrames[0];
+            this.schedule(this.advanceWalkFrame, 0.25);
+        }
     };
     Enemy.prototype.advanceWalkFrame = function () {
         this.walkIdx = (this.walkIdx + 1) % 2;
@@ -89,13 +110,22 @@ var Enemy = /** @class */ (function (_super) {
             return;
         var playerRb = player.getComponent(cc.RigidBody) || otherCollider.getComponent(cc.RigidBody);
         var normal = contact.getWorldManifold().normal;
-        var playerAbove = player.node.y > this.node.y + 6;
-        var fallingFast = !!playerRb && playerRb.linearVelocity.y <= -20;
-        var topContact = normal.y > 0.35 || playerAbove;
-        var stomp = fallingFast && playerAbove && topContact;
+        // Compare world-space Y so nodes in different parent spaces are handled correctly
+        var getWorldY = function (n) {
+            if (n.parent) {
+                var wp = n.parent.convertToWorldSpaceAR(cc.v2(n.x, n.y));
+                return wp.y;
+            }
+            return n.y;
+        };
+        var playerWorldY = getWorldY(player.node);
+        var enemyWorldY = getWorldY(this.node);
+        // Stomp: player is anywhere above the enemy's centre
+        var playerAbove = playerWorldY > enemyWorldY + 4;
+        var stomp = playerAbove;
+        var pushDir = player.node.x >= this.node.x ? 1 : -1;
         if (this.debugLogs) {
-            var vy = playerRb ? playerRb.linearVelocity.y.toFixed(1) : "n/a";
-            cc.log("[Enemy] player collision normal=(" + normal.x.toFixed(2) + ", " + normal.y.toFixed(2) + ") playerAbove=" + playerAbove + " fallingFast=" + fallingFast + " playerVy=" + vy + " stomp=" + stomp);
+            cc.log("[Enemy] player collision playerWorldY=" + playerWorldY.toFixed(1) + " enemyWorldY=" + enemyWorldY.toFixed(1) + " playerAbove=" + playerAbove + " stomp=" + stomp);
         }
         if (stomp) {
             this.die();
@@ -109,11 +139,19 @@ var Enemy = /** @class */ (function (_super) {
             return;
         }
         var shouldLoseLife = player.takeHit();
+        if (playerRb) {
+            playerRb.linearVelocity = cc.v2(170 * pushDir, 140);
+        }
         if (this.debugLogs) {
             cc.log("[Enemy] side/bad contact -> player.takeHit()=" + shouldLoseLife);
         }
         if (shouldLoseLife) {
-            mgr.onPlayerDamaged();
+            // Defer out of the physics callback so Box2D has finished its step
+            // before reborn() moves the player node. Calling reborn() mid-step
+            // causes the engine to overwrite the new position at step-end, leaving
+            // Mario frozen at the goomba. invincibleTime is already set by takeHit(),
+            // so re-contact cannot trigger damage again before this fires.
+            this.scheduleOnce(function () { mgr.onPlayerDamaged(); }, 0);
         }
     };
     Enemy.prototype.getPlayerFromCollider = function (collider) {

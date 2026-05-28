@@ -19,7 +19,7 @@
     "3D Particle",
     "SafeArea"
   ],
-  "last-module-event-record-time": 0,
+  "last-module-event-record-time": 1779980363578,
   "design-resolution-width": 960,
   "design-resolution-height": 640,
   "fit-width": false,
@@ -42,7 +42,7 @@
       "enable": false
     }
   },
-  "start-scene": "04cee87f-c06e-4ee4-82a7-dc1b33311941",
+  "start-scene": "d5fac5ce-a62a-4d06-b564-d58efae5556e",
   "migrate-history": [
     "cloud-function"
   ]

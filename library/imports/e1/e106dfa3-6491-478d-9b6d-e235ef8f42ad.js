@@ -3,6 +3,7 @@ cc._RF.push(module, 'e106d+jZJFHjZtt4jXvj0Kt', 'BrickBlock');
 // Scripts/BrickBlock.ts
 
 Object.defineProperty(exports, "__esModule", { value: true });
+// @ts-nocheck
 var Player_1 = require("./Player");
 var ccclass = cc._decorator.ccclass;
 var BrickBlock = /** @class */ (function (_super) {

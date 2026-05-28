@@ -1,76 +1,209 @@
-2026-05-28T09:31:47.234Z - success: protocol editor-framework registered
-2026-05-28T09:31:47.235Z - success: protocol app registered
-2026-05-28T09:31:47.235Z - success: protocol theme registered
-2026-05-28T09:31:47.235Z - success: protocol packages registered
-2026-05-28T09:31:47.241Z - normal: Load ~/.CocosCreator/settings.json
-2026-05-28T09:31:47.248Z - success: protocol uuid registerred
-2026-05-28T09:31:47.248Z - success: protocol db registerred
-2026-05-28T09:31:47.248Z - success: protocol thumbnail registerred
-2026-05-28T09:31:47.277Z - normal: Initializing Asset Database
-2026-05-28T09:31:47.278Z - normal: checking language setting...
-2026-05-28T09:31:47.278Z - normal: Language: en
-2026-05-28T09:31:47.279Z - success: protocol unpack registerred
-2026-05-28T09:31:47.279Z - success: protocol disable-commonjs registerred
-2026-05-28T09:31:47.753Z - normal: connected!
-2026-05-28T09:31:48.464Z - normal: Check project /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
-2026-05-28T09:31:48.466Z - normal: Initializing project /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
-2026-05-28T09:31:48.571Z - success: adapters loaded
-2026-05-28T09:31:48.572Z - success: asset-db-debugger loaded
-2026-05-28T09:31:48.596Z - success: fb-audience-network loaded
-2026-05-28T09:31:48.608Z - success: fb-live-stream loaded
-2026-05-28T09:31:48.609Z - success: google-play-instant loaded
-2026-05-28T09:31:48.609Z - success: jsb-adapter loaded
-2026-05-28T09:31:48.611Z - success: package-manager loaded
-2026-05-28T09:31:48.611Z - success: runtime-adapters loaded
-2026-05-28T09:31:48.612Z - success: runtime-dev-tools loaded
-2026-05-28T09:31:48.613Z - success: ui-kit-preview-extra loaded
-2026-05-28T09:31:48.614Z - success: ui-kit-preview loaded
-2026-05-28T09:31:48.876Z - success: alipay-minigame loaded
-2026-05-28T09:31:48.879Z - success: assets loaded
-2026-05-28T09:31:48.881Z - success: baidugame-opendata loaded
-2026-05-28T09:31:48.881Z - success: baidugame loaded
-2026-05-28T09:31:48.882Z - success: builder loaded
-2026-05-28T09:31:48.884Z - success: bytedance-opendata loaded
-2026-05-28T09:31:48.885Z - success: bytedance loaded
-2026-05-28T09:31:48.886Z - success: channel-upload-tools loaded
-2026-05-28T09:31:48.934Z - success: cloud-function loaded
-2026-05-28T09:31:49.001Z - success: cocos-services loaded
-2026-05-28T09:31:49.002Z - success: console loaded
-2026-05-28T09:31:49.003Z - success: curve-editor loaded
-2026-05-28T09:31:49.008Z - success: fb-instant-games loaded
-2026-05-28T09:31:49.009Z - success: game-window loaded
-2026-05-28T09:31:49.009Z - success: google-instant-games loaded
-2026-05-28T09:31:49.011Z - success: hierarchy loaded
-2026-05-28T09:31:49.012Z - success: huawei-agc loaded
-2026-05-28T09:31:49.013Z - success: huawei-runtime loaded
-2026-05-28T09:31:49.015Z - success: inspector loaded
-2026-05-28T09:31:49.022Z - success: cpk-publish loaded
-2026-05-28T09:31:49.022Z - success: keystore loaded
-2026-05-28T09:31:49.029Z - success: link-sure-runtime loaded
-2026-05-28T09:31:49.036Z - success: node-library loaded
-2026-05-28T09:31:49.037Z - success: open-recent-items loaded
-2026-05-28T09:31:49.038Z - success: oppo-runtime loaded
-2026-05-28T09:31:49.039Z - success: package-asset loaded
-2026-05-28T09:31:49.039Z - success: preferences loaded
-2026-05-28T09:31:49.041Z - success: project-importer loaded
-2026-05-28T09:31:49.043Z - success: project-settings loaded
-2026-05-28T09:31:49.048Z - success: qtt-runtime loaded
-2026-05-28T09:31:49.050Z - success: scene loaded
-2026-05-28T09:31:49.050Z - success: simulator-debugger loaded
-2026-05-28T09:31:49.051Z - success: sprite-editor loaded
-2026-05-28T09:31:49.072Z - success: store loaded
-2026-05-28T09:31:49.073Z - success: taobao-creativeapp loaded
-2026-05-28T09:31:49.075Z - success: timeline loaded
-2026-05-28T09:31:49.077Z - success: vivo-runtime loaded
-2026-05-28T09:31:49.078Z - success: wechatgame-opendata loaded
-2026-05-28T09:31:49.079Z - success: wechatgame loaded
-2026-05-28T09:31:49.081Z - success: xiaomi-runtime loaded
-2026-05-28T09:31:49.107Z - success: im-plugin loaded
-2026-05-28T09:31:49.107Z - success: preview server running at http://localhost:7456
-2026-05-28T09:31:49.268Z - info: Cocos Service load base data!
-2026-05-28T09:31:49.489Z - normal: Initializing Cocos2d
-2026-05-28T09:31:49.607Z - normal: Initializing engine extends
-2026-05-28T09:31:50.018Z - normal: Loading packages
-2026-05-28T09:31:50.020Z - normal: Watching packages
-2026-05-28T09:31:50.085Z - normal: Run Application
-2026-05-28T09:31:53.339Z - success: cloud-function unloaded
+2026-05-28T15:23:18.219Z - success: protocol editor-framework registered
+2026-05-28T15:23:18.219Z - success: protocol app registered
+2026-05-28T15:23:18.219Z - success: protocol theme registered
+2026-05-28T15:23:18.219Z - success: protocol packages registered
+2026-05-28T15:23:18.225Z - normal: Load ~/.CocosCreator/settings.json
+2026-05-28T15:23:18.233Z - success: protocol uuid registerred
+2026-05-28T15:23:18.233Z - success: protocol db registerred
+2026-05-28T15:23:18.233Z - success: protocol thumbnail registerred
+2026-05-28T15:23:18.263Z - normal: Initializing Asset Database
+2026-05-28T15:23:18.264Z - normal: checking language setting...
+2026-05-28T15:23:18.264Z - normal: Language: en
+2026-05-28T15:23:18.265Z - success: protocol unpack registerred
+2026-05-28T15:23:18.265Z - success: protocol disable-commonjs registerred
+2026-05-28T15:23:18.730Z - normal: connected!
+2026-05-28T15:23:18.923Z - normal: Check project /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
+2026-05-28T15:23:18.924Z - normal: Initializing project /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
+2026-05-28T15:23:19.021Z - success: adapters loaded
+2026-05-28T15:23:19.022Z - success: asset-db-debugger loaded
+2026-05-28T15:23:19.047Z - success: fb-audience-network loaded
+2026-05-28T15:23:19.059Z - success: fb-live-stream loaded
+2026-05-28T15:23:19.060Z - success: google-play-instant loaded
+2026-05-28T15:23:19.061Z - success: jsb-adapter loaded
+2026-05-28T15:23:19.062Z - success: package-manager loaded
+2026-05-28T15:23:19.063Z - success: runtime-adapters loaded
+2026-05-28T15:23:19.064Z - success: runtime-dev-tools loaded
+2026-05-28T15:23:19.065Z - success: ui-kit-preview-extra loaded
+2026-05-28T15:23:19.066Z - success: ui-kit-preview loaded
+2026-05-28T15:23:19.336Z - success: alipay-minigame loaded
+2026-05-28T15:23:19.340Z - success: assets loaded
+2026-05-28T15:23:19.341Z - success: baidugame-opendata loaded
+2026-05-28T15:23:19.341Z - success: baidugame loaded
+2026-05-28T15:23:19.343Z - success: builder loaded
+2026-05-28T15:23:19.345Z - success: bytedance-opendata loaded
+2026-05-28T15:23:19.346Z - success: bytedance loaded
+2026-05-28T15:23:19.347Z - success: channel-upload-tools loaded
+2026-05-28T15:23:19.396Z - success: cloud-function loaded
+2026-05-28T15:23:19.463Z - success: cocos-services loaded
+2026-05-28T15:23:19.465Z - success: console loaded
+2026-05-28T15:23:19.466Z - success: curve-editor loaded
+2026-05-28T15:23:19.470Z - success: fb-instant-games loaded
+2026-05-28T15:23:19.472Z - success: game-window loaded
+2026-05-28T15:23:19.472Z - success: google-instant-games loaded
+2026-05-28T15:23:19.474Z - success: hierarchy loaded
+2026-05-28T15:23:19.475Z - success: huawei-agc loaded
+2026-05-28T15:23:19.476Z - success: huawei-runtime loaded
+2026-05-28T15:23:19.478Z - success: inspector loaded
+2026-05-28T15:23:19.485Z - success: cpk-publish loaded
+2026-05-28T15:23:19.485Z - success: keystore loaded
+2026-05-28T15:23:19.493Z - success: link-sure-runtime loaded
+2026-05-28T15:23:19.498Z - success: node-library loaded
+2026-05-28T15:23:19.502Z - success: open-recent-items loaded
+2026-05-28T15:23:19.503Z - success: oppo-runtime loaded
+2026-05-28T15:23:19.504Z - success: package-asset loaded
+2026-05-28T15:23:19.505Z - success: preferences loaded
+2026-05-28T15:23:19.507Z - success: project-importer loaded
+2026-05-28T15:23:19.509Z - success: project-settings loaded
+2026-05-28T15:23:19.514Z - success: qtt-runtime loaded
+2026-05-28T15:23:19.516Z - success: scene loaded
+2026-05-28T15:23:19.516Z - success: simulator-debugger loaded
+2026-05-28T15:23:19.516Z - success: sprite-editor loaded
+2026-05-28T15:23:19.538Z - success: store loaded
+2026-05-28T15:23:19.540Z - success: taobao-creativeapp loaded
+2026-05-28T15:23:19.541Z - success: timeline loaded
+2026-05-28T15:23:19.543Z - success: vivo-runtime loaded
+2026-05-28T15:23:19.544Z - success: wechatgame-opendata loaded
+2026-05-28T15:23:19.546Z - success: wechatgame loaded
+2026-05-28T15:23:19.548Z - success: xiaomi-runtime loaded
+2026-05-28T15:23:19.575Z - success: im-plugin loaded
+2026-05-28T15:23:19.575Z - success: preview server running at http://localhost:7456
+2026-05-28T15:23:19.922Z - normal: Initializing Cocos2d
+2026-05-28T15:23:20.051Z - normal: Initializing engine extends
+2026-05-28T15:23:20.511Z - normal: Loading packages
+2026-05-28T15:23:20.513Z - normal: Watching packages
+2026-05-28T15:23:20.578Z - normal: Run Application
+2026-05-28T15:23:21.092Z - info: Cocos Service load base data!
+2026-05-28T15:23:24.360Z - success: cloud-function unloaded
+2026-05-28T15:23:24.464Z - warn: The Asset used by component "cc.Sprite" in scene "game.fire" is missing. Detailed information:
+Node path: "Canvas/Game/floor"
+Asset url: "db://assets/Scenes/game.fire"
+Missing uuid: "054d0b70-43e6-42fa-9ef2-b3894af3a1b6"
+
+2026-05-28T15:23:24.464Z - warn: The Asset used by component "cc.Sprite" in scene "game.fire" is missing. Detailed information:
+Node path: "Canvas/Game/wall/downWall"
+Asset url: "db://assets/Scenes/game.fire"
+Missing uuid: "b24eea44-dc46-4607-a18b-e2fc0497a0e9"
+
+2026-05-28T15:23:24.464Z - warn: The Asset used by component "cc.Sprite" in scene "game.fire" is missing. Detailed information:
+Node path: "Canvas/Game/wall/topWall"
+Asset url: "db://assets/Scenes/game.fire"
+Missing uuid: "b24eea44-dc46-4607-a18b-e2fc0497a0e9"
+
+2026-05-28T15:23:24.465Z - warn: The Asset used by component "cc.Sprite" in scene "game.fire" is missing. Detailed information:
+Node path: "Canvas/Main Camera/UI/pause/pauseIcon"
+Asset url: "db://assets/Scenes/game.fire"
+Missing uuid: "3328d287-15ef-43bb-96fa-f76744c005dd"
+
+2026-05-28T15:25:09.424Z - error: scene not saved. Please build project after saveing project.
+    at /Applications/Cocos/Creator/2.4.8/CocosCreator.app/Contents/Resources/app.asar/editor/builtin/builder/panel/builder.ccc:1:10986
+    at EventEmitter.<anonymous> (/Applications/Cocos/Creator/2.4.8/CocosCreator.app/Contents/Resources/app.asar/editor-framework/lib/renderer/ipc.ccc:1:3652)
+    at EventEmitter.emit (events.js:315:20)
+    at Object.onMessage (electron/js2c/renderer_init.js:93:1117)
+2026-05-28T15:25:17.702Z - normal: Start building with options : {
+  "title": "assignment02",
+  "packageName": "org.cocos2d.demo",
+  "startScene": "d5fac5ce-a62a-4d06-b564-d58efae5556e",
+  "excludeScenes": [],
+  "orientation": {
+    "landscapeRight": true,
+    "landscapeLeft": true,
+    "portrait": false,
+    "upsideDown": false
+  },
+  "webOrientation": "auto",
+  "inlineSpriteFrames": true,
+  "inlineSpriteFrames_native": true,
+  "mainCompressionType": "default",
+  "mainIsRemote": false,
+  "optimizeHotUpdate": false,
+  "md5Cache": true,
+  "encryptJs": true,
+  "xxteaKey": "06a9dbad-a5b2-47",
+  "zipCompressJs": true,
+  "fb-instant-games": {},
+  "android": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": ""
+  },
+  "ios": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "ios_enable_jit": true
+  },
+  "mac": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "width": 1280,
+    "height": 720
+  },
+  "win32": {
+    "REMOTE_SERVER_ROOT": "",
+    "width": 1280,
+    "height": 720
+  },
+  "android-instant": {
+    "packageName": "org.cocos2d.demo",
+    "REMOTE_SERVER_ROOT": "",
+    "pathPattern": "",
+    "scheme": "https",
+    "host": "",
+    "skipRecord": false,
+    "recordPath": ""
+  },
+  "appBundle": false,
+  "agreements": {},
+  "platform": "web-desktop",
+  "actualPlatform": "web-desktop",
+  "template": "link",
+  "buildPath": "/Users/ethanehsieh/Desktop/build",
+  "debug": false,
+  "sourceMaps": false,
+  "embedWebDebugger": false,
+  "previewWidth": "1280",
+  "previewHeight": "720",
+  "useDebugKeystore": true,
+  "apiLevel": "",
+  "appABIs": [],
+  "vsVersion": "auto",
+  "buildScriptsOnly": false,
+  "dest": "/Users/ethanehsieh/Desktop/build/web-desktop",
+  "separateEngineMode": false,
+  "scenes": [
+    "d5fac5ce-a62a-4d06-b564-d58efae5556e",
+    "b9354c9e-25b2-4970-b733-8e58181c98c8",
+    "04cee87f-c06e-4ee4-82a7-dc1b33311941",
+    "ad3e3e38-eac2-4361-9eb3-454db5ebbb89"
+  ],
+  "excludedModules": [
+    "3D Physics/cannon.js",
+    "3D Physics/Builtin",
+    "3D Particle",
+    "SafeArea"
+  ],
+  "project": "/Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02",
+  "projectName": "assignment02",
+  "debugBuildWorker": false
+}
+2026-05-28T15:25:17.704Z - normal: Building /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
+2026-05-28T15:25:17.704Z - normal: Destination /Users/ethanehsieh/Desktop/build/web-desktop
+2026-05-28T15:25:17.761Z - normal: Start spawn build-worker
+2026-05-28T15:25:18.410Z - normal: Finish spawn build-worker
+2026-05-28T15:25:18.410Z - normal: Delete /Users/ethanehsieh/Desktop/build/web-desktop/**/*
+2026-05-28T15:25:18.878Z - normal: Compiling /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
+2026-05-28T15:25:19.261Z - normal: Start init build-worker
+2026-05-28T15:25:19.793Z - normal: Finish init build-worker
+2026-05-28T15:25:19.793Z - normal: Start build-assets in worker
+2026-05-28T15:25:19.793Z - normal: 
+--- build-asset: {"root":"db://internal/resources","name":"internal","dest":"/Users/ethanehsieh/Desktop/build/web-desktop/assets/internal","scriptDest":"/Users/ethanehsieh/Desktop/build/web-desktop/assets/internal","priority":11,"scenes":[],"compressionType":"merge_all_json"}
+
+2026-05-28T15:25:19.829Z - normal: 
+--- build-asset: {"root":"db://assets/resources","name":"resources","dest":"/Users/ethanehsieh/Desktop/build/web-desktop/assets/resources","scriptDest":"/Users/ethanehsieh/Desktop/build/web-desktop/assets/resources","priority":8,"scenes":[],"compressionType":"default"}
+
+2026-05-28T15:25:19.925Z - normal: 
+--- build-asset: {"root":null,"priority":7,"dest":"/Users/ethanehsieh/Desktop/build/web-desktop/assets/main","scriptDest":"/Users/ethanehsieh/Desktop/build/web-desktop/assets/main","name":"main","scenes":["04cee87f-c06e-4ee4-82a7-dc1b33311941","b9354c9e-25b2-4970-b733-8e58181c98c8","d5fac5ce-a62a-4d06-b564-d58efae5556e","ad3e3e38-eac2-4361-9eb3-454db5ebbb89"],"compressionType":"default","optimizeHotUpdate":false,"inlineSpriteFrames":true,"isRemote":false}
+
+2026-05-28T15:25:19.979Z - normal: Finish build-assets in worker
+2026-05-28T15:25:19.987Z - normal: Start building plugin scripts
+2026-05-28T15:25:19.991Z - normal: Generating main.js from /Applications/Cocos/Creator/2.4.8/CocosCreator.app/Contents/Resources/static/build-templates/shares/main.js
+2026-05-28T15:25:19.993Z - normal: Generating html from /Applications/Cocos/Creator/2.4.8/CocosCreator.app/Contents/Resources/static/build-templates/web-desktop/template/index.html
+2026-05-28T15:25:20.040Z - normal: Built to "/Users/ethanehsieh/Desktop/build/web-desktop" successfully

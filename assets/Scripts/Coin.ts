@@ -1,7 +1,10 @@
-const { ccclass } = cc._decorator;
+// @ts-nocheck
+const { ccclass, property } = cc._decorator;
 
 @ccclass
 export default class Coin extends cc.Component {
+    @property({ type: cc.AudioClip })
+    collectSound: cc.AudioClip = null;
 
     start() {
         const rb = this.getComponent(cc.RigidBody);
@@ -30,6 +33,9 @@ export default class Coin extends cc.Component {
     ) {
         if (!other.node.getComponent('Player')) {
             return;
+        }
+        if (this.collectSound) {
+            cc.audioEngine.playEffect(this.collectSound, false);
         }
         const mgrNode = cc.find('Canvas/Main Camera/GameMgr');
         if (mgrNode) {

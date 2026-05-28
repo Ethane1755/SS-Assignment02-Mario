@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "18c03b9a-6f68-4abf-b0e4-b614c79c21df",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 1950,
+  "height": 950,
+  "platformSettings": {},
+  "subMetas": {
+    "Ethane-Macbook-Pro 2026-05-28 at 11.21.39 PM": {
+      "ver": "1.0.6",
+      "uuid": "ec50f680-c368-4ce7-8b6a-e276cb2abc93",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "18c03b9a-6f68-4abf-b0e4-b614c79c21df",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 1950,
+      "height": 950,
+      "rawWidth": 1950,
+      "rawHeight": 950,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

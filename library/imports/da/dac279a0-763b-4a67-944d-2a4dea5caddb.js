@@ -3,11 +3,14 @@ cc._RF.push(module, 'dac27mgdjtKZ5RNKk3qXK3b', 'Coin');
 // Scripts/Coin.ts
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var ccclass = cc._decorator.ccclass;
+// @ts-nocheck
+var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var Coin = /** @class */ (function (_super) {
     __extends(Coin, _super);
     function Coin() {
-        return _super !== null && _super.apply(this, arguments) || this;
+        var _this = _super !== null && _super.apply(this, arguments) || this;
+        _this.collectSound = null;
+        return _this;
     }
     Coin.prototype.start = function () {
         var _this = this;
@@ -32,12 +35,18 @@ var Coin = /** @class */ (function (_super) {
         if (!other.node.getComponent('Player')) {
             return;
         }
+        if (this.collectSound) {
+            cc.audioEngine.playEffect(this.collectSound, false);
+        }
         var mgrNode = cc.find('Canvas/Main Camera/GameMgr');
         if (mgrNode) {
             mgrNode.getComponent('GameMgr').onCoinCollected();
         }
         this.node.destroy();
     };
+    __decorate([
+        property({ type: cc.AudioClip })
+    ], Coin.prototype, "collectSound", void 0);
     Coin = __decorate([
         ccclass
     ], Coin);

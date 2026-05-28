@@ -1,4 +1,4 @@
-import GameMgr from "./GameMgr";
+// @ts-nocheck
 import Player from "./Player";
 
 const { ccclass, property } = cc._decorator;
@@ -58,9 +58,26 @@ export default class Enemy extends cc.Component {
         this.node.runAction(
             cc.sequence(
                 cc.delayTime(0.3),
-                cc.callFunc(() => this.node.destroy()),
+                cc.callFunc(() => { this.node.active = false; }),
             ),
         );
+    }
+
+    public resetState() {
+        if (!cc.isValid(this.node)) return;
+        this.node.stopAllActions();
+        this.dead = false;
+        this.node.active = true;
+        if (this.rb) { this.rb.linearVelocity = cc.v2(); }
+        const col = this.getComponent(cc.PhysicsBoxCollider);
+        if (col) { col.enabled = true; }
+        this.dir = Math.random() > 0.5 ? 1 : -1;
+        this.unschedule(this.advanceWalkFrame);
+        this.walkIdx = 0;
+        if (this.spriteComp && this.walkFrames.length > 0 && this.walkFrames[0]) {
+            this.spriteComp.spriteFrame = this.walkFrames[0];
+            this.schedule(this.advanceWalkFrame, 0.25);
+        }
     }
 
     private advanceWalkFrame() {
@@ -92,19 +109,29 @@ export default class Enemy extends cc.Component {
             return;
         }
 
-        const mgr = cc.find("Canvas/Main Camera/GameMgr").getComponent("GameMgr") as GameMgr;
+        const mgr: any = cc.find("Canvas/Main Camera/GameMgr").getComponent("GameMgr");
         if (!player || !mgr) return;
 
         const playerRb = player.getComponent(cc.RigidBody) || otherCollider.getComponent(cc.RigidBody);
         const normal = contact.getWorldManifold().normal;
-        const playerAbove = player.node.y > this.node.y + 6;
-        const fallingFast = !!playerRb && playerRb.linearVelocity.y <= -20;
-        const topContact = normal.y > 0.35 || playerAbove;
-        const stomp = fallingFast && playerAbove && topContact;
+
+        // Compare world-space Y so nodes in different parent spaces are handled correctly
+        const getWorldY = (n: cc.Node): number => {
+            if (n.parent) {
+                const wp = n.parent.convertToWorldSpaceAR(cc.v2(n.x, n.y));
+                return wp.y;
+            }
+            return n.y;
+        };
+        const playerWorldY = getWorldY(player.node);
+        const enemyWorldY = getWorldY(this.node);
+        // Stomp: player is anywhere above the enemy's centre
+        const playerAbove = playerWorldY > enemyWorldY + 4;
+        const stomp = playerAbove;
+        const pushDir = player.node.x >= this.node.x ? 1 : -1;
 
         if (this.debugLogs) {
-            const vy = playerRb ? playerRb.linearVelocity.y.toFixed(1) : "n/a";
-            cc.log(`[Enemy] player collision normal=(${normal.x.toFixed(2)}, ${normal.y.toFixed(2)}) playerAbove=${playerAbove} fallingFast=${fallingFast} playerVy=${vy} stomp=${stomp}`);
+            cc.log(`[Enemy] player collision playerWorldY=${playerWorldY.toFixed(1)} enemyWorldY=${enemyWorldY.toFixed(1)} playerAbove=${playerAbove} stomp=${stomp}`);
         }
 
         if (stomp) {
@@ -120,11 +147,19 @@ export default class Enemy extends cc.Component {
         }
 
         const shouldLoseLife = player.takeHit();
+        if (playerRb) {
+            playerRb.linearVelocity = cc.v2(170 * pushDir, 140);
+        }
         if (this.debugLogs) {
             cc.log(`[Enemy] side/bad contact -> player.takeHit()=${shouldLoseLife}`);
         }
         if (shouldLoseLife) {
-            mgr.onPlayerDamaged();
+            // Defer out of the physics callback so Box2D has finished its step
+            // before reborn() moves the player node. Calling reborn() mid-step
+            // causes the engine to overwrite the new position at step-end, leaving
+            // Mario frozen at the goomba. invincibleTime is already set by takeHit(),
+            // so re-contact cannot trigger damage again before this fires.
+            this.scheduleOnce(() => { mgr.onPlayerDamaged(); }, 0);
         }
     }
 

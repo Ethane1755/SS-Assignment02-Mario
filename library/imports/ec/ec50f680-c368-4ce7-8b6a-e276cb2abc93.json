@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "Ethane-Macbook-Pro 2026-05-28 at 11.21",
+    "texture": "18c03b9a-6f68-4abf-b0e4-b614c79c21df",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      1950,
+      950
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      1950,
+      950
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

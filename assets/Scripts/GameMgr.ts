@@ -1,9 +1,5 @@
+// @ts-nocheck
 import Player from "./Player";
-import Enemy from "./Enemy";
-import QuestionBlock from "./QuestionBlock";
-import BrickBlock from "./BrickBlock";
-import Coin from "./Coin";
-import StartupMgr from "./StartupMgr";
 
 const { ccclass, property } = cc._decorator;
 
@@ -23,6 +19,9 @@ export default class GameMgr extends cc.Component {
 
     @property(cc.Node)
     platforms: cc.Node = null;
+
+    @property(cc.Node)
+    worldObjects: cc.Node = null;
 
     @property([cc.Prefab])
     platformPrefabs: cc.Prefab[] = [];
@@ -54,33 +53,63 @@ export default class GameMgr extends cc.Component {
     @property({ type: cc.AudioClip })
     bgm: cc.AudioClip = null;
 
+    @property({ type: cc.AudioClip })
+    questionBlockSound: cc.AudioClip = null;
+
+    @property({ type: cc.AudioClip })
+    coinSound: cc.AudioClip = null;
+
+    @property({ type: cc.AudioClip })
+    flowerTouchSound: cc.AudioClip = null;
+
+    @property({ type: cc.AudioClip })
+    mushroomSound: cc.AudioClip = null;
+
+    @property({ type: cc.AudioClip })
+    starSound: cc.AudioClip = null;
+
+    @property()
+    gameOverSceneName: string = 'game_over';
+
+    @property()
+    victorySceneName: string = 'victory';
+
     debugCollider: cc.Node = null;
 
     private physicManager: cc.PhysicsManager = null;
-    private score: number = 0;
+    private coinsCollected: number = 0; // Only coins increment score
     private highestScore: number = 0;
     private pause: boolean = false;
     private inGame: boolean = false;
-    private scoreInterval: number = 200;
-    private nextTarget: number = 0;
     private maxLives: number = 3;
     private lives: number = 3;
-    private totalTime: number = 120;
-    private remainTime: number = 120;
+    private totalTime: number = 60;
+    private remainTime: number = 60;
     private selectedLevel: number = 1;
-    private levelEnemyRate: number = 0.08;
-    private scoreTimer = 0;
     private coins: number = 0;
+    private readonly COIN_POINTS: number = 1;
+    private readonly QUESTION_BLOCK_POINTS: number = 50;
+    private readonly MUSHROOM_POINTS: number = 200;
+    private readonly STAR_POINTS: number = 300;
+    private readonly ENEMY_POINTS: number = 100;
     private hudScoreLabel: cc.Label = null;
     private hudCoinLabel: cc.Label = null;
     private hudTimeLabel: cc.Label = null;
     private hudHeartsLabel: cc.Label = null;
-    private startupMgrComp: StartupMgr = null;
+    @property(cc.Label)
+    sideScoreLabel: cc.Label = null;
+
+    @property(cc.Label)
+    sideLivesLabel: cc.Label = null;
+
+    @property(cc.Label)
+    sideTimerLabel: cc.Label = null;
+
     private playerName: string = 'PLAYER';
     private cameraBaseY: number = -62;
     private cameraLeadX: number = 52;
     private tileSize: number = 16;
-    private stageTileLength: number = 206;
+    private stageTileLength: number = 162;
     private stageStartX: number = -152;
     private groundTopY: number = -168;
     private flagX: number = 0;
@@ -92,9 +121,17 @@ export default class GameMgr extends cc.Component {
         this.physicManager.enabled = true;
         this.physicManager.gravity = cc.v2(0, -200);
         cc.systemEvent.on(cc.SystemEvent.EventType.KEY_DOWN, this.onKeyDown, this);
+        const canvas = cc.find("Canvas");
+        if (canvas) {
+            canvas.on(cc.Node.EventType.TOUCH_START, this.ensureBgmPlaying, this);
+        }
     }
 
     start() {
+        // Pick up player name passed from the start scene
+        const savedName = cc.sys.localStorage.getItem('sm_player_name');
+        if (savedName) { this.playerName = savedName.trim() || 'PLAYER'; }
+
         this.debugCollider = this.node.getChildByName("DebugCollider");
         if (this.debugCollider) {
             this.debugCollider.active = this.noDieMode;
@@ -114,20 +151,16 @@ export default class GameMgr extends cc.Component {
         this.updateLevelHint();
         this.buildWorld11();
 
-        // Hide player until the user clicks Start
-        if (this.player) { this.player.node.active = false; }
-
-        // Create startup page overlay (parented to this.node = GameMgr screen space)
-        const startupNode = new cc.Node('StartupMgr');
-        startupNode.parent = this.node;
-        startupNode.zIndex = 50;
-        this.startupMgrComp = startupNode.addComponent(StartupMgr);
-        this.startupMgrComp.init();
-        this.startupMgrComp.show();
+        // Auto-start the game immediately (no startup overlay needed)
+        this.gameStart();
     }
 
     onDestroy() {
         cc.systemEvent.off(cc.SystemEvent.EventType.KEY_DOWN, this.onKeyDown, this);
+        const canvas = cc.find("Canvas");
+        if (canvas) {
+            canvas.off(cc.Node.EventType.TOUCH_START, this.ensureBgmPlaying, this);
+        }
     }
 
     update(dt: number) {
@@ -140,6 +173,9 @@ export default class GameMgr extends cc.Component {
 
         this.remainTime = Math.max(0, this.remainTime - dt);
         this.updateTimerLabel();
+        if (this.sideTimerLabel) {
+            this.sideTimerLabel.string = 'TIME\n' + Math.ceil(this.remainTime);
+        }
 
         if (this.remainTime <= 0) {
             this.loseLife();
@@ -163,37 +199,26 @@ export default class GameMgr extends cc.Component {
             return;
         }
 
-        this.scoreTimer += dt;
-        if (this.player.node.x >= this.nextTarget) {
-            this.updateScore(this.score + 1);
-            this.nextTarget += this.scoreInterval;
-        }
-
-        if (this.scoreTimer >= 1) {
-            this.scoreTimer = 0;
-            this.updateScore(this.score + 1);
-        }
-
         if (this.debugCollider) {
             this.debugCollider.y = 22;
         }
     }
 
     gameStart() {
-        this.startIcon.active = false;
+        if (this.startIcon) { this.startIcon.active = false; }
         this.inGame = true;
         this.levelCleared = false;
         this.buildWorld11();
 
-        if (this.score > this.highestScore) {
-            this.updateHighestScore(this.score);
+        if (this.coinsCollected > this.highestScore) {
+            this.updateHighestScore(this.coinsCollected);
         }
 
-        this.updateScore(0);
+        this.coinsCollected = 0;
+        this.updateScore();
         this.coins = 0;
         this.lives = this.maxLives;
         this.remainTime = this.totalTime;
-        this.scoreTimer = 0;
         this.updateLifeLabel();
         this.updateTimerLabel();
         this.updateCoinLabel();
@@ -204,9 +229,8 @@ export default class GameMgr extends cc.Component {
         this.player.reborn();
 
         this.camera.position = cc.v2(this.tileToX(8), this.cameraBaseY);
-        this.nextTarget = this.player.node.x + this.scoreInterval;
 
-        cc.audioEngine.playMusic(this.bgm, true);
+        this.ensureBgmPlaying();
     }
 
     gamePause() {
@@ -225,8 +249,9 @@ export default class GameMgr extends cc.Component {
         this.player.node.active = false;
         this.inGame = false;
         cc.audioEngine.stopMusic();
-        StartupMgr.saveScore(this.playerName, this.score);
-        if (this.startupMgrComp) { this.startupMgrComp.show(this.score); }
+        GameMgr.saveScore(this.playerName, this.coinsCollected);
+        cc.sys.localStorage.setItem('sm_last_score', String(this.coinsCollected));
+        this.goToResultScene(this.gameOverSceneName, 'GAME OVER');
     }
 
     loseLife() {
@@ -248,7 +273,19 @@ export default class GameMgr extends cc.Component {
     }
 
     onEnemyKilled() {
-        this.updateScore(this.score + 10);
+        this.addPoints(this.ENEMY_POINTS);
+    }
+
+    onQuestionBlockTriggered() {
+        this.addPoints(this.QUESTION_BLOCK_POINTS);
+    }
+
+    onMushroomCollected() {
+        this.addPoints(this.MUSHROOM_POINTS);
+    }
+
+    onStarCollected() {
+        this.addPoints(this.STAR_POINTS);
     }
 
     onPlayerDamaged() {
@@ -258,27 +295,33 @@ export default class GameMgr extends cc.Component {
         this.loseLife();
     }
 
-    gameEnd() {
-        cc.game.end();
-    }
-
     setPlayerName(name: string) {
         this.playerName = (name || 'PLAYER').trim() || 'PLAYER';
+    }
+
+    static readonly SCORE_KEY = 'sm_scores';
+
+    static saveScore(name: string, score: number) {
+        const raw = cc.sys.localStorage.getItem(GameMgr.SCORE_KEY);
+        const entries: { name: string; score: number }[] = raw ? JSON.parse(raw) : [];
+        entries.push({ name: (name || 'PLAYER').trim(), score });
+        entries.sort((a, b) => b.score - a.score);
+        if (entries.length > 10) { entries.length = 10; }
+        cc.sys.localStorage.setItem(GameMgr.SCORE_KEY, JSON.stringify(entries));
     }
 
     private applyLevelConfig(level: number) {
         this.selectedLevel = level;
         if (level === 2) {
             this.totalTime = 95;
-            this.levelEnemyRate = 0.12;
         } else {
             this.totalTime = 120;
-            this.levelEnemyRate = 0.08;
         }
         this.remainTime = this.totalTime;
     }
 
     private onKeyDown(event: cc.Event.EventKeyboard) {
+        this.ensureBgmPlaying();
         if (this.inGame) {
             return;
         }
@@ -332,6 +375,11 @@ export default class GameMgr extends cc.Component {
                 labels[i].font = font;
             }
         });
+
+        // --- Side-panel HUD: wired via @property in the editor ---
+        // sideScoreLabel and sideLivesLabel are assigned in Cocos Creator inspector
+        if (this.sideScoreLabel) { this.sideScoreLabel.string = 'SCORE\n000000'; }
+        if (this.sideLivesLabel) { this.sideLivesLabel.string = 'LIVES\n\u2665 \u2665 \u2665'; }
     }
 
     /** Builds the top Mario-style HUD strip (MARIO/score, coin×count, WORLD, TIME). */
@@ -404,8 +452,14 @@ export default class GameMgr extends cc.Component {
 
     onCoinCollected() {
         this.coins += 1;
-        this.updateScore(this.score + 200);
+        this.addPoints(this.COIN_POINTS);
+        this.updateScore();
         this.updateCoinLabel();
+    }
+
+    private addPoints(points: number) {
+        this.coinsCollected += points;
+        this.updateScore();
     }
 
     private updateLifeLabel() {
@@ -419,6 +473,14 @@ export default class GameMgr extends cc.Component {
                 s += i < this.lives ? '\u2665' : '\u2661';
             }
             this.hudHeartsLabel.string = s;
+        }
+        if (this.sideLivesLabel) {
+            let hearts = '';
+            for (let i = 0; i < this.maxLives; i++) {
+                if (i > 0) { hearts += ' '; }
+                hearts += i < this.lives ? '\u2665' : '\u2661';
+            }
+            this.sideLivesLabel.string = `LIVES\n${this.lives} ${hearts}`;
         }
     }
 
@@ -453,17 +515,27 @@ export default class GameMgr extends cc.Component {
 
     private updateHighestScore(score: number) {
         this.highestScore = score;
-        this.highestScoreNode.getComponent(cc.Label).string = (Array(4).join("0") + this.highestScore.toString()).slice(-4);
+        if (!this.highestScoreNode) {
+            return;
+        }
+
+        const label = this.highestScoreNode.getComponent(cc.Label);
+        if (label) {
+            label.string = (Array(4).join("0") + this.highestScore.toString()).slice(-4);
+        }
     }
 
-    private updateScore(score: number) {
-        this.score = score;
-        const padded = ('000000' + this.score).slice(-6);
+    private updateScore() {
+        // Score is just coins collected
+        const padded = ('000000' + this.coinsCollected).slice(-6);
         if (this.scoreNode) {
             this.scoreNode.getComponent(cc.Label).string = padded.slice(-4);
         }
         if (this.hudScoreLabel) {
             this.hudScoreLabel.string = padded;
+        }
+        if (this.sideScoreLabel) {
+            this.sideScoreLabel.string = 'SCORE\n' + padded;
         }
     }
 
@@ -478,58 +550,81 @@ export default class GameMgr extends cc.Component {
         const groundSegments = [
             [0, 82],
             [85, 132],
-            [136, 167],
-            [170, 205],
+            [136, 162],
         ];
 
         for (let i = 0; i < groundSegments.length; i++) {
             this.spawnGroundSegment(groundSegments[i][0], groundSegments[i][1]);
         }
 
-        this.spawnEnemy(this.tileToX(22), this.groundTopY + 11);
-
         this.spawnBrickBlock(this.tileToX(16), this.groundTopY + 52);
-        this.spawnQuestionBlock(this.tileToX(17), this.groundTopY + 52);
         this.spawnBrickBlock(this.tileToX(18), this.groundTopY + 52);
-        this.spawnQuestionBlock(this.tileToX(19), this.groundTopY + 52);
         this.spawnBrickBlock(this.tileToX(20), this.groundTopY + 52);
-        this.spawnQuestionBlock(this.tileToX(24), this.groundTopY + 84);
 
         this.spawnPipe(38, 2);
         this.spawnPipe(46, 3);
         this.spawnPipe(56, 4);
         this.spawnPipe(66, 4);
-        this.spawnEnemy(this.tileToX(50), this.groundTopY + 11);
-        this.spawnEnemy(this.tileToX(53), this.groundTopY + 11);
 
-        this.spawnBlockPlatform(this.tileToX(92), this.groundTopY + 44, 2);
-        this.spawnBlockPlatform(this.tileToX(98), this.groundTopY + 76, 2);
-        this.spawnBlockPlatform(this.tileToX(103), this.groundTopY + 60, 3);
-        this.spawnEnemy(this.tileToX(111), this.groundTopY + 11);
+        // --- Floating platforms & block rows mid-stage ---
+        this.spawnBlockPlatform(this.tileToX(78), this.groundTopY + 28, 3);
+        this.spawnBrickBlock(this.tileToX(77), this.groundTopY + 80);
+        this.spawnBrickBlock(this.tileToX(79), this.groundTopY + 80);
 
-        for (let step = 0; step < 8; step++) {
-            const tx = 182 + step;
+        this.spawnBlockPlatform(this.tileToX(92), this.groundTopY + 36, 2);
+        this.spawnBlockPlatform(this.tileToX(101), this.groundTopY + 96, 2);
+        this.spawnBlockPlatform(this.tileToX(111), this.groundTopY + 52, 3);
+        this.spawnBrickBlock(this.tileToX(106), this.groundTopY + 92);
+
+        this.spawnBlockPlatform(this.tileToX(124), this.groundTopY + 36, 4);
+        this.spawnBlockPlatform(this.tileToX(136), this.groundTopY + 92, 3);
+        this.spawnBlockPlatform(this.tileToX(145), this.groundTopY + 48, 2);
+        this.spawnBrickBlock(this.tileToX(122), this.groundTopY + 84);
+        this.spawnBrickBlock(this.tileToX(124), this.groundTopY + 84);
+
+        this.resetWorldObjects();
+
+        for (let step = 0; step < 5; step++) {
+            const tx = 148 + step;
             for (let h = 0; h <= step; h++) {
                 this.spawnBrickBlock(this.tileToX(tx), this.groundTopY + 8 + h * this.tileSize);
             }
         }
 
-        this.spawnFlagpole(200);
+        this.spawnFlagpole(158);
 
         // Coins: row above ground near start
         for (let t = 1; t <= 11; t++) {
             this.spawnCoin(this.tileToX(t), this.groundTopY + 28);
         }
+        // Coins: above first block row
+        for (let t = 16; t <= 20; t++) {
+            this.spawnCoin(this.tileToX(t), this.groundTopY + 84);
+        }
+        // Coins: on mid-stage floating platform
+        for (let t = 76; t <= 78; t++) {
+            this.spawnCoin(this.tileToX(t), this.groundTopY + 56);
+        }
         // Coins: small cluster after first pipe section
         for (let t = 112; t <= 118; t++) {
             this.spawnCoin(this.tileToX(t), this.groundTopY + 28);
         }
-        // Coins: above the step pyramid approach
-        for (let t = 156; t <= 162; t++) {
-            this.spawnCoin(this.tileToX(t), this.groundTopY + 28);
+        // Coins: on second mid-stage platform
+        for (let t = 124; t <= 127; t++) {
+            this.spawnCoin(this.tileToX(t), this.groundTopY + 64);
+        }
+        // Coins: third platform row
+        for (let t = 136; t <= 138; t++) {
+            this.spawnCoin(this.tileToX(t), this.groundTopY + 120);
+        }
+        // Coins: on the final pyramid
+        for (let step = 0; step < 5; step++) {
+            const tx = 148 + step;
+            const coinY = this.groundTopY + 28 + step * this.tileSize;
+            this.spawnCoin(this.tileToX(tx), coinY);
         }
 
-        this.flagX = this.tileToX(200);
+        this.flagX = this.tileToX(158);
         this.cameraMaxX = this.tileToX(this.stageTileLength - 9);
     }
 
@@ -639,52 +734,103 @@ export default class GameMgr extends cc.Component {
         collider.apply();
 
         this.drawTile(node, 0, 0, new cc.Color(186, 96, 46, 255), new cc.Color(92, 46, 16, 255));
-        node.addComponent(BrickBlock);
+        node.addComponent("BrickBlock");
     }
 
-    private spawnQuestionBlock(x: number, y: number) {
-        const blockNode = new cc.Node("QuestionBlock");
-        blockNode.parent = this.platforms;
-        blockNode.position = cc.v2(x, y);
+    private resetWorldObjects() {
+        const parent = this.worldObjects || this.platforms;
+        // Remove previously spawned dynamic world objects
+        if (this.worldObjects) {
+            this.worldObjects.removeAllChildren();
+        }
 
-        const rb = blockNode.addComponent(cc.RigidBody);
-        rb.type = cc.RigidBodyType.Static;
+        // Enemies
+        this.spawnEnemy(this.tileToX(22),  this.groundTopY + 11);
+        this.spawnEnemy(this.tileToX(50),  this.groundTopY + 11);
+        this.spawnEnemy(this.tileToX(53),  this.groundTopY + 11);
+        this.spawnEnemy(this.tileToX(111), this.groundTopY + 11);
+        this.spawnEnemy(this.tileToX(125), this.groundTopY + 11);
+        this.spawnEnemy(this.tileToX(140), this.groundTopY + 11);
 
-        rb.enabledContactListener = true;
+        // Flowers on pipes
+        this.spawnFlower(this.tileToX(46) + this.tileSize / 2, this.groundTopY + 3 * this.tileSize + 8);
+        this.spawnFlower(this.tileToX(56) + this.tileSize / 2, this.groundTopY + 4 * this.tileSize + 8);
+        this.spawnFlower(this.tileToX(66) + this.tileSize / 2, this.groundTopY + 4 * this.tileSize + 8);
 
-        const collider = blockNode.addComponent(cc.PhysicsBoxCollider);
-        collider.size = cc.size(this.tileSize, this.tileSize);
-        collider.apply();
-
-        this.drawTile(blockNode, 0, 0, new cc.Color(245, 178, 39, 255), new cc.Color(124, 78, 28, 255));
-
-        const labelNode = new cc.Node("Mark");
-        labelNode.parent = blockNode;
-        const label = labelNode.addComponent(cc.Label);
-        label.string = "?";
-        label.fontSize = 14;
-        label.lineHeight = 16;
-
-        blockNode.addComponent(QuestionBlock);
+        // Question blocks
+        this.spawnQuestionBlock(this.tileToX(17),  this.groundTopY + 52);
+        this.spawnQuestionBlock(this.tileToX(19),  this.groundTopY + 52);
+        this.spawnQuestionBlock(this.tileToX(24),  this.groundTopY + 84);
+        this.spawnQuestionBlock(this.tileToX(78),  this.groundTopY + 84);
+        this.spawnQuestionBlock(this.tileToX(105), this.groundTopY + 92);
+        this.spawnQuestionBlock(this.tileToX(107), this.groundTopY + 92);
+        this.spawnQuestionBlock(this.tileToX(123), this.groundTopY + 84);
     }
 
     private spawnEnemy(x: number, y: number) {
-        const enemyNode = new cc.Node("Enemy");
-        enemyNode.parent = this.platforms;
+        const parent = this.worldObjects || this.platforms;
+        const enemyNode = new cc.Node('Enemy');
+        enemyNode.parent = parent;
         enemyNode.position = cc.v2(x, y);
 
         const rb = enemyNode.addComponent(cc.RigidBody);
         rb.type = cc.RigidBodyType.Dynamic;
         rb.gravityScale = 1;
         rb.fixedRotation = true;
-
         rb.enabledContactListener = true;
 
         const collider = enemyNode.addComponent(cc.PhysicsBoxCollider);
         collider.size = cc.size(14, 14);
         collider.apply();
 
-        enemyNode.addComponent(Enemy);
+        enemyNode.addComponent("Enemy");
+    }
+
+    private spawnFlower(x: number, y: number) {
+        const parent = this.worldObjects || this.platforms;
+        const flowerNode = new cc.Node('FlowerEnemy');
+        flowerNode.parent = parent;
+        flowerNode.position = cc.v2(x, y);
+        flowerNode.width = 16;
+        flowerNode.height = 16;
+
+        const rb = flowerNode.addComponent(cc.RigidBody);
+        rb.type = cc.RigidBodyType.Static;
+        rb.enabledContactListener = true;
+
+        const collider = flowerNode.addComponent(cc.PhysicsBoxCollider);
+        collider.sensor = true;
+        collider.size = cc.size(14, 14);
+        collider.apply();
+
+        flowerNode.addComponent(cc.Sprite);
+        const flower: any = flowerNode.addComponent('FlowerEnemy');
+        if (flower) {
+            flower.touchSound = this.flowerTouchSound;
+        }
+    }
+
+    private spawnQuestionBlock(x: number, y: number) {
+        const parent = this.worldObjects || this.platforms;
+        const blockNode = new cc.Node('QuestionBlock');
+        blockNode.parent = parent;
+        blockNode.position = cc.v2(x, y);
+
+        const rb = blockNode.addComponent(cc.RigidBody);
+        rb.type = cc.RigidBodyType.Static;
+        rb.enabledContactListener = true;
+
+        const collider = blockNode.addComponent(cc.PhysicsBoxCollider);
+        collider.size = cc.size(this.tileSize, this.tileSize);
+        collider.apply();
+
+        blockNode.addComponent(cc.Sprite);
+        const questionBlock: any = blockNode.addComponent("QuestionBlock");
+        if (questionBlock) {
+            questionBlock.hitSound = this.questionBlockSound;
+            questionBlock.mushroomSound = this.mushroomSound;
+            questionBlock.starSound = this.starSound;
+        }
     }
 
     private spawnFlagpole(tileX: number) {
@@ -752,17 +898,44 @@ export default class GameMgr extends cc.Component {
         collider.size = cc.size(10, 16);
         collider.apply();
 
-        node.addComponent(Coin);
+        const coin: any = node.addComponent("Coin");
+        if (coin) {
+            coin.collectSound = this.coinSound;
+        }
     }
 
     private onReachFlagpole() {
         this.levelCleared = true;
         this.inGame = false;
-        this.updateScore(this.score + 50);
         if (this.startIcon) { this.startIcon.active = false; }
         cc.audioEngine.stopMusic();
-        StartupMgr.saveScore(this.playerName, this.score);
-        if (this.startupMgrComp) { this.startupMgrComp.show(this.score); }
+        GameMgr.saveScore(this.playerName, this.coinsCollected);
+        cc.sys.localStorage.setItem('sm_last_score', String(this.coinsCollected));
+        this.goToResultScene(this.victorySceneName, 'VICTORY');
+    }
+
+    private goToResultScene(sceneName: string, resultText: string) {
+        cc.sys.localStorage.setItem('sm_last_result', resultText || 'RESULT');
+        cc.sys.localStorage.setItem('sm_last_player', this.playerName || 'PLAYER');
+
+        if (sceneName && sceneName.trim().length > 0) {
+            cc.director.loadScene(sceneName.trim());
+            return;
+        }
+
+        cc.director.loadScene('start');
+    }
+
+    private ensureBgmPlaying() {
+        if (!this.bgm || !this.inGame) {
+            return;
+        }
+        if (cc.audioEngine.isMusicPlaying && cc.audioEngine.isMusicPlaying()) {
+            return;
+        }
+        cc.audioEngine.stopMusic();
+        cc.audioEngine.playMusic(this.bgm, true);
+        cc.audioEngine.setMusicVolume(1);
     }
 
     private findNodeByName(root: cc.Node, name: string): cc.Node {

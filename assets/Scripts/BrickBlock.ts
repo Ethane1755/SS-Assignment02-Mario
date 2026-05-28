@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Player from "./Player";
 
 const { ccclass } = cc._decorator;

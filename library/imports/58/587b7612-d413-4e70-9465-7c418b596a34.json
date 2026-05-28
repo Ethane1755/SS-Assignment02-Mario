@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "ui_world",
+    "texture": "73614069-dfdf-4b75-a9e4-e69168a09551",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      43,
+      8
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      43,
+      8
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

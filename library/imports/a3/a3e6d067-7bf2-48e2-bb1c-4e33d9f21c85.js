@@ -3,13 +3,13 @@ cc._RF.push(module, 'a3e6dBne/JI4rscTjPZ8hyF', 'Platform');
 // Scripts/Platform.ts
 
 Object.defineProperty(exports, "__esModule", { value: true });
+// @ts-nocheck
 var Player_1 = require("./Player");
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var Platform = /** @class */ (function (_super) {
     __extends(Platform, _super);
     function Platform() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.isTouched = false;
         _this.anim = null;
         _this.moveSpeed = 50;
         _this.camera = null;
@@ -34,14 +34,7 @@ var Platform = /** @class */ (function (_super) {
     };
     Platform.prototype.update = function (dt) {
         if (this.camera.x - this.node.x >= 300)
-            this.platformDestroy();
-    };
-    Platform.prototype.playAnim = function () {
-        if (this.anim)
-            this.anim.play();
-    };
-    Platform.prototype.platformDestroy = function () {
-        this.node.destroy();
+            this.node.destroy();
     };
     Platform.prototype.platformMove = function (moveDir, delayTime) {
         var _this = this;
@@ -59,12 +52,10 @@ var Platform = /** @class */ (function (_super) {
     Platform.prototype.onBeginContact = function (contact, selfCollider, otherCollider) {
         if (otherCollider.node.name !== "player")
             return;
-        this.isTouched = true;
     };
     Platform.prototype.onEndContact = function (contact, selfCollider, otherCollider) {
         if (otherCollider.node.name !== "player")
             return;
-        this.isTouched = false;
         if (this.node.name === "Conveyor") {
             var player = otherCollider.getComponent(Player_1.default);
             if (player)

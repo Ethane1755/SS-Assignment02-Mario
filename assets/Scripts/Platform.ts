@@ -1,12 +1,10 @@
+// @ts-nocheck
 import Player from "./Player";
 
 const { ccclass, property } = cc._decorator;
 
 @ccclass
 export default class Platform extends cc.Component {
-
-    protected isTouched: boolean = false;
-
     private anim: cc.Animation = null;
 
     private moveSpeed: number = 50;
@@ -38,16 +36,6 @@ export default class Platform extends cc.Component {
     update(dt)
     {   
         if(this.camera.x - this.node.x >= 300)
-            this.platformDestroy();
-    }
-
-    playAnim() {
-        if(this.anim)
-            this.anim.play();
-    }
-
-    platformDestroy()
-    {
         this.node.destroy();
     }
 
@@ -70,12 +58,10 @@ export default class Platform extends cc.Component {
 
   onBeginContact(contact: cc.PhysicsContact, selfCollider: cc.PhysicsCollider, otherCollider: cc.PhysicsCollider) {
     if (otherCollider.node.name !== "player") return;
-    this.isTouched = true;
 }
 
 onEndContact(contact: cc.PhysicsContact, selfCollider: cc.PhysicsCollider, otherCollider: cc.PhysicsCollider) {
     if (otherCollider.node.name !== "player") return;
-    this.isTouched = false;
 
     if (this.node.name === "Conveyor") {
         const player = otherCollider.getComponent(Player);

@@ -3,7 +3,7 @@ cc._RF.push(module, '3cd2fFlgBpPIYNN/GI2S42+', 'Player');
 // Scripts/Player.ts
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var GameMgr_1 = require("./GameMgr");
+// @ts-nocheck
 var _a = cc._decorator, ccclass = _a.ccclass, property = _a.property;
 var Player = /** @class */ (function (_super) {
     __extends(Player, _super);
@@ -23,7 +23,6 @@ var Player = /** @class */ (function (_super) {
         _this.gameMgr = null;
         _this.jumpFrame = null;
         _this.fallDown = false;
-        _this.anim = null;
         _this.rb = null;
         _this.conveyorFactor = 1;
         _this.movingLeft = false;
@@ -34,6 +33,10 @@ var Player = /** @class */ (function (_super) {
         _this.jumpHoldTimer = 0;
         _this.invincibleTime = 0;
         _this.poweredUp = false;
+        _this.starTime = 0;
+        _this.starFlashTimer = 0;
+        _this.facingDir = 1;
+        _this.visualScale = 1;
         _this.rebornPos = cc.v2(-120, -120);
         _this.minX = -99999;
         _this.maxX = 99999;
@@ -48,13 +51,21 @@ var Player = /** @class */ (function (_super) {
         _this.BIG_WALK_FRAMES = ['mario_big_10', 'mario_big_11', 'mario_big_12'];
         _this.BIG_IDLE_FRAME = 'mario_big_0';
         _this.BIG_JUMP_FRAME = 'mario_big_1';
+        _this.STAR_FLASH_COLORS = [
+            new cc.Color(255, 255, 255, 255),
+            new cc.Color(255, 244, 92, 255),
+            new cc.Color(120, 255, 255, 255),
+            new cc.Color(255, 140, 220, 255),
+        ];
         return _this;
     }
     Player.prototype.start = function () {
         var _this = this;
-        this.anim = this.getComponent(cc.Animation);
         this.rb = this.getComponent(cc.RigidBody);
         this.spriteComp = this.getComponent(cc.Sprite);
+        if (this.spriteComp) {
+            this.spriteComp.sizeMode = cc.Sprite.SizeMode.RAW;
+        }
         cc.systemEvent.on(cc.SystemEvent.EventType.KEY_DOWN, this.onKeyDown, this);
         cc.systemEvent.on(cc.SystemEvent.EventType.KEY_UP, this.onKeyUp, this);
         cc.loader.loadRes('mario_small', cc.SpriteAtlas, function (err, atlas) {
@@ -81,12 +92,16 @@ var Player = /** @class */ (function (_super) {
     };
     Player.prototype.update = function (dt) {
         this.invincibleTime = Math.max(0, this.invincibleTime - dt);
+        this.starTime = Math.max(0, this.starTime - dt);
         var isHit = this.raycastTestAtOffset(12) || this.raycastTestAtOffset(-12);
         this.fallDown = !isHit;
         var moveDir = (this.movingRight ? 1 : 0) - (this.movingLeft ? 1 : 0);
         if (moveDir !== 0) {
-            this.node.scaleX = moveDir >= 0 ? 1 : -1;
+            this.facingDir = moveDir >= 0 ? 1 : -1;
         }
+        this.node.scaleX = this.facingDir * this.visualScale;
+        this.node.scaleY = this.visualScale;
+        this.updateStarVisual(dt);
         var vx = this.rb.linearVelocity.x;
         var targetSpeed = (this.runHeld ? this.runSpeed : this.playerSpeed) * moveDir;
         var accel = this.fallDown ? this.airAcceleration : this.groundAcceleration;
@@ -135,19 +150,16 @@ var Player = /** @class */ (function (_super) {
     Player.prototype.reborn = function () {
         this.node.position = this.rebornPos;
         this.rb.linearVelocity = cc.v2();
+        // Do NOT clear movingLeft/movingRight/runHeld — they mirror physical
+        // keyboard state. Clearing them while a key is held would leave Mario
+        // frozen because no new keyDown event fires for an already-held key.
         this.poweredUp = false;
-        this.node.scale = 1;
+        this.starTime = 0;
+        this.conveyorFactor = 1;
+        this.refreshForm();
         this.invincibleTime = 1.2;
         this.jumpHeld = false;
         this.wantJump = false;
-    };
-    Player.prototype.playerJump = function (velocity) {
-        if (!this.fallDown) {
-            this.rb.linearVelocity = cc.v2(this.rb.linearVelocity.x, velocity);
-            if (this.jumpSound) {
-                cc.audioEngine.playEffect(this.jumpSound, false);
-            }
-        }
     };
     Player.prototype.playerDie = function () {
         cc.audioEngine.playEffect(this.dieSound, false);
@@ -157,13 +169,29 @@ var Player = /** @class */ (function (_super) {
             cc.log('[Player] applyMushroomBuff -> poweredUp=true, switching to mario_big');
         }
         this.poweredUp = true;
-        this.node.scale = 1;
-        if (this.spriteComp && this.marioBigAtlas) {
-            this.spriteComp.spriteFrame = this.marioBigAtlas.getSpriteFrame(this.BIG_IDLE_FRAME);
+        this.refreshForm();
+    };
+    Player.prototype.grantStarPower = function (seconds) {
+        this.starTime = Math.max(this.starTime, seconds);
+        this.invincibleTime = Math.max(this.invincibleTime, seconds);
+        this.refreshForm();
+    };
+    Player.prototype.applyTempSizeBuff = function (scale, duration) {
+        if (this.debugCollisionLogs) {
+            cc.log("[Player] applyTempSizeBuff scale=" + scale + " duration=" + duration);
+        }
+        this.node.scale = scale;
+        this.unschedule(this.revertTempSize);
+        this.scheduleOnce(this.revertTempSize, duration);
+    };
+    Player.prototype.revertTempSize = function () {
+        this.node.scale = this.poweredUp ? 1 : 1;
+        if (this.debugCollisionLogs) {
+            cc.log('[Player] revertTempSize -> scale restored');
         }
     };
     Player.prototype.canBreakBrick = function () {
-        return this.poweredUp;
+        return this.poweredUp || this.starTime > 0;
     };
     Player.prototype.takeHit = function () {
         if (this.debugCollisionLogs) {
@@ -177,7 +205,7 @@ var Player = /** @class */ (function (_super) {
         }
         if (this.poweredUp) {
             this.poweredUp = false;
-            this.node.scale = 1;
+            this.refreshForm();
             this.invincibleTime = 1;
             if (this.spriteComp && this.marioSmallAtlas) {
                 this.spriteComp.spriteFrame = this.marioSmallAtlas.getSpriteFrame(this.SMALL_IDLE_FRAME);
@@ -193,9 +221,6 @@ var Player = /** @class */ (function (_super) {
         }
         return true;
     };
-    Player.prototype.canTakeDamage = function () {
-        return this.invincibleTime <= 0;
-    };
     Player.prototype.grantInvincible = function (seconds) {
         this.invincibleTime = Math.max(this.invincibleTime, seconds);
     };
@@ -208,13 +233,13 @@ var Player = /** @class */ (function (_super) {
         cc.log("[Player] onBeginContact self=" + selfCollider.node.name + " other=" + otherCollider.node.name + " normal=(" + normal.x.toFixed(2) + ", " + normal.y.toFixed(2) + ") pos=(" + this.node.x.toFixed(1) + ", " + this.node.y.toFixed(1) + ") vel=(" + this.rb.linearVelocity.x.toFixed(1) + ", " + this.rb.linearVelocity.y.toFixed(1) + ")");
     };
     Player.prototype.raycastTestAtOffset = function (offsetX) {
-        var point = this.node.position;
+        var point = cc.v2(this.node.x, this.node.y);
         point.addSelf(cc.v2(offsetX, 2));
         point = this.node.parent.convertToWorldSpaceAR(point);
         return this.raycastTest(point, cc.v2(0, -6));
     };
     Player.prototype.raycastTest = function (start, direction) {
-        var mgr = this.gameMgr.getComponent(GameMgr_1.default);
+        var mgr = this.gameMgr.getComponent('GameMgr');
         var result = mgr.physicManager.rayCast(start, start.add(direction), cc.RayCastType.AllClosest);
         for (var i = 0; i < result.length; i++) {
             if (result[i].collider.node !== this.node) {
@@ -259,12 +284,13 @@ var Player = /** @class */ (function (_super) {
         }
     };
     Player.prototype.playerAnimation = function (dt) {
-        var atlas = this.poweredUp ? this.marioBigAtlas : this.marioSmallAtlas;
+        var isBigForm = this.poweredUp || this.starTime > 0;
+        var atlas = isBigForm ? this.marioBigAtlas : this.marioSmallAtlas;
         if (!atlas || !this.spriteComp)
             return;
-        var idleFrame = this.poweredUp ? this.BIG_IDLE_FRAME : this.SMALL_IDLE_FRAME;
-        var jumpFrame = this.poweredUp ? this.BIG_JUMP_FRAME : this.SMALL_JUMP_FRAME;
-        var walkFrames = this.poweredUp ? this.BIG_WALK_FRAMES : this.SMALL_WALK_FRAMES;
+        var idleFrame = isBigForm ? this.BIG_IDLE_FRAME : this.SMALL_IDLE_FRAME;
+        var jumpFrame = isBigForm ? this.BIG_JUMP_FRAME : this.SMALL_JUMP_FRAME;
+        var walkFrames = isBigForm ? this.BIG_WALK_FRAMES : this.SMALL_WALK_FRAMES;
         var effectNode = this.node.getChildByName('effect');
         if (effectNode)
             effectNode.active = false;
@@ -290,6 +316,35 @@ var Player = /** @class */ (function (_super) {
             var f = atlas.getSpriteFrame(walkFrames[this.walkAnimIdx]);
             if (f)
                 this.spriteComp.spriteFrame = f;
+        }
+    };
+    Player.prototype.refreshForm = function () {
+        var isBigForm = this.poweredUp || this.starTime > 0;
+        this.visualScale = isBigForm ? 1.45 : 1;
+        this.node.scaleX = this.facingDir * this.visualScale;
+        this.node.scaleY = this.visualScale;
+        if (!this.spriteComp) {
+            return;
+        }
+        if (isBigForm && this.marioBigAtlas) {
+            this.spriteComp.spriteFrame = this.marioBigAtlas.getSpriteFrame(this.BIG_IDLE_FRAME);
+        }
+        else if (!isBigForm && this.marioSmallAtlas) {
+            this.spriteComp.spriteFrame = this.marioSmallAtlas.getSpriteFrame(this.SMALL_IDLE_FRAME);
+        }
+    };
+    Player.prototype.updateStarVisual = function (dt) {
+        if (!this.spriteComp) {
+            return;
+        }
+        if (this.starTime > 0) {
+            this.starFlashTimer += dt;
+            var idx = Math.floor(this.starFlashTimer / 0.08) % this.STAR_FLASH_COLORS.length;
+            this.node.color = this.STAR_FLASH_COLORS[idx];
+        }
+        else {
+            this.starFlashTimer = 0;
+            this.node.color = cc.Color.WHITE;
         }
     };
     __decorate([
