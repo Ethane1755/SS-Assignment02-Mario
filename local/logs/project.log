@@ -1,0 +1,76 @@
+2026-05-28T09:31:47.234Z - success: protocol editor-framework registered
+2026-05-28T09:31:47.235Z - success: protocol app registered
+2026-05-28T09:31:47.235Z - success: protocol theme registered
+2026-05-28T09:31:47.235Z - success: protocol packages registered
+2026-05-28T09:31:47.241Z - normal: Load ~/.CocosCreator/settings.json
+2026-05-28T09:31:47.248Z - success: protocol uuid registerred
+2026-05-28T09:31:47.248Z - success: protocol db registerred
+2026-05-28T09:31:47.248Z - success: protocol thumbnail registerred
+2026-05-28T09:31:47.277Z - normal: Initializing Asset Database
+2026-05-28T09:31:47.278Z - normal: checking language setting...
+2026-05-28T09:31:47.278Z - normal: Language: en
+2026-05-28T09:31:47.279Z - success: protocol unpack registerred
+2026-05-28T09:31:47.279Z - success: protocol disable-commonjs registerred
+2026-05-28T09:31:47.753Z - normal: connected!
+2026-05-28T09:31:48.464Z - normal: Check project /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
+2026-05-28T09:31:48.466Z - normal: Initializing project /Users/ethanehsieh/Documents/Docs/NTHU Docs/114-2/CS241002 - Software Studio/assignment02
+2026-05-28T09:31:48.571Z - success: adapters loaded
+2026-05-28T09:31:48.572Z - success: asset-db-debugger loaded
+2026-05-28T09:31:48.596Z - success: fb-audience-network loaded
+2026-05-28T09:31:48.608Z - success: fb-live-stream loaded
+2026-05-28T09:31:48.609Z - success: google-play-instant loaded
+2026-05-28T09:31:48.609Z - success: jsb-adapter loaded
+2026-05-28T09:31:48.611Z - success: package-manager loaded
+2026-05-28T09:31:48.611Z - success: runtime-adapters loaded
+2026-05-28T09:31:48.612Z - success: runtime-dev-tools loaded
+2026-05-28T09:31:48.613Z - success: ui-kit-preview-extra loaded
+2026-05-28T09:31:48.614Z - success: ui-kit-preview loaded
+2026-05-28T09:31:48.876Z - success: alipay-minigame loaded
+2026-05-28T09:31:48.879Z - success: assets loaded
+2026-05-28T09:31:48.881Z - success: baidugame-opendata loaded
+2026-05-28T09:31:48.881Z - success: baidugame loaded
+2026-05-28T09:31:48.882Z - success: builder loaded
+2026-05-28T09:31:48.884Z - success: bytedance-opendata loaded
+2026-05-28T09:31:48.885Z - success: bytedance loaded
+2026-05-28T09:31:48.886Z - success: channel-upload-tools loaded
+2026-05-28T09:31:48.934Z - success: cloud-function loaded
+2026-05-28T09:31:49.001Z - success: cocos-services loaded
+2026-05-28T09:31:49.002Z - success: console loaded
+2026-05-28T09:31:49.003Z - success: curve-editor loaded
+2026-05-28T09:31:49.008Z - success: fb-instant-games loaded
+2026-05-28T09:31:49.009Z - success: game-window loaded
+2026-05-28T09:31:49.009Z - success: google-instant-games loaded
+2026-05-28T09:31:49.011Z - success: hierarchy loaded
+2026-05-28T09:31:49.012Z - success: huawei-agc loaded
+2026-05-28T09:31:49.013Z - success: huawei-runtime loaded
+2026-05-28T09:31:49.015Z - success: inspector loaded
+2026-05-28T09:31:49.022Z - success: cpk-publish loaded
+2026-05-28T09:31:49.022Z - success: keystore loaded
+2026-05-28T09:31:49.029Z - success: link-sure-runtime loaded
+2026-05-28T09:31:49.036Z - success: node-library loaded
+2026-05-28T09:31:49.037Z - success: open-recent-items loaded
+2026-05-28T09:31:49.038Z - success: oppo-runtime loaded
+2026-05-28T09:31:49.039Z - success: package-asset loaded
+2026-05-28T09:31:49.039Z - success: preferences loaded
+2026-05-28T09:31:49.041Z - success: project-importer loaded
+2026-05-28T09:31:49.043Z - success: project-settings loaded
+2026-05-28T09:31:49.048Z - success: qtt-runtime loaded
+2026-05-28T09:31:49.050Z - success: scene loaded
+2026-05-28T09:31:49.050Z - success: simulator-debugger loaded
+2026-05-28T09:31:49.051Z - success: sprite-editor loaded
+2026-05-28T09:31:49.072Z - success: store loaded
+2026-05-28T09:31:49.073Z - success: taobao-creativeapp loaded
+2026-05-28T09:31:49.075Z - success: timeline loaded
+2026-05-28T09:31:49.077Z - success: vivo-runtime loaded
+2026-05-28T09:31:49.078Z - success: wechatgame-opendata loaded
+2026-05-28T09:31:49.079Z - success: wechatgame loaded
+2026-05-28T09:31:49.081Z - success: xiaomi-runtime loaded
+2026-05-28T09:31:49.107Z - success: im-plugin loaded
+2026-05-28T09:31:49.107Z - success: preview server running at http://localhost:7456
+2026-05-28T09:31:49.268Z - info: Cocos Service load base data!
+2026-05-28T09:31:49.489Z - normal: Initializing Cocos2d
+2026-05-28T09:31:49.607Z - normal: Initializing engine extends
+2026-05-28T09:31:50.018Z - normal: Loading packages
+2026-05-28T09:31:50.020Z - normal: Watching packages
+2026-05-28T09:31:50.085Z - normal: Run Application
+2026-05-28T09:31:53.339Z - success: cloud-function unloaded

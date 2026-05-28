@@ -1,0 +1,143 @@
+{
+  "__type__": "cc.SpriteAtlas",
+  "_name": "mario_big.plist",
+  "_objFlags": 0,
+  "_native": "",
+  "_spriteFrames": {
+    "mario_big_0": {
+      "__uuid__": "2de8b5a6-ba2c-4b53-9161-77b80a6e1c89"
+    },
+    "mario_big_1": {
+      "__uuid__": "4894dba1-541f-43e3-bf34-aa5961f45e32"
+    },
+    "mario_big_10": {
+      "__uuid__": "1f9638c2-d170-4f33-bd23-ce1cc6bb3d93"
+    },
+    "mario_big_11": {
+      "__uuid__": "d8bfadea-06b6-493e-b2f6-679c0989979a"
+    },
+    "mario_big_12": {
+      "__uuid__": "83110cfd-8117-40e6-8b60-396837786071"
+    },
+    "mario_big_13": {
+      "__uuid__": "f8191340-ccd0-4bc0-adf7-8cc359236521"
+    },
+    "mario_big_14": {
+      "__uuid__": "4e36d4b6-8fd4-43a0-a1b5-6af97b8470b2"
+    },
+    "mario_big_15": {
+      "__uuid__": "34203af5-fe9a-48be-927b-1d22722871a6"
+    },
+    "mario_big_16": {
+      "__uuid__": "8570cb32-ce5a-4d0d-9094-48e6c42e3da4"
+    },
+    "mario_big_17": {
+      "__uuid__": "33a2fd18-98d5-4efb-aa69-a8ed243199eb"
+    },
+    "mario_big_18": {
+      "__uuid__": "376c93c8-66f5-4f2f-848f-56aecca12723"
+    },
+    "mario_big_19": {
+      "__uuid__": "5d09c862-b92a-4fc9-997b-aa616000d97c"
+    },
+    "mario_big_2": {
+      "__uuid__": "f62db1d4-9c4c-4ce4-8c72-2a626439c1e8"
+    },
+    "mario_big_20": {
+      "__uuid__": "c50a7892-937f-494e-af0b-5128ba177de2"
+    },
+    "mario_big_21": {
+      "__uuid__": "9e1ad5ee-cda2-4984-b029-da39e1ea2211"
+    },
+    "mario_big_22": {
+      "__uuid__": "b020ac02-a004-4ada-91b1-e19dac748468"
+    },
+    "mario_big_23": {
+      "__uuid__": "082e40d8-ef09-4de7-b365-9369a793f2d4"
+    },
+    "mario_big_24": {
+      "__uuid__": "8be9ddca-c7b1-4d14-98f8-b3348f3407c8"
+    },
+    "mario_big_25": {
+      "__uuid__": "ca51accf-faba-4414-bd88-2f3b51f291ad"
+    },
+    "mario_big_26": {
+      "__uuid__": "01a90d9c-1968-4a2c-a002-0ec8df5bd25f"
+    },
+    "mario_big_27": {
+      "__uuid__": "4c4981dd-00ec-4e2f-a224-9d4daf09509b"
+    },
+    "mario_big_28": {
+      "__uuid__": "3975f314-0268-4306-a69f-0c3be3165cb5"
+    },
+    "mario_big_29": {
+      "__uuid__": "9bf15991-1556-4551-8bd7-6b9443687e2a"
+    },
+    "mario_big_3": {
+      "__uuid__": "738b53cf-af2f-4633-96bb-31edc40ea358"
+    },
+    "mario_big_30": {
+      "__uuid__": "a4b47548-0d39-48d4-a4b3-3720db139131"
+    },
+    "mario_big_31": {
+      "__uuid__": "e3cb4c46-e502-4731-bcce-52a96e1ad0fb"
+    },
+    "mario_big_32": {
+      "__uuid__": "28ba855e-ede2-4055-964b-e93b33a56aed"
+    },
+    "mario_big_33": {
+      "__uuid__": "478251a0-cdb8-4283-b1d7-284dd2124b1a"
+    },
+    "mario_big_34": {
+      "__uuid__": "5a4e7253-bbf0-4bd8-a180-cfecb41da283"
+    },
+    "mario_big_35": {
+      "__uuid__": "d4bc6418-ac1c-4165-b492-ec9f9940588d"
+    },
+    "mario_big_36": {
+      "__uuid__": "84d6fe70-a18b-4824-b5d7-b1086d9fa64a"
+    },
+    "mario_big_37": {
+      "__uuid__": "cc7289d9-60d4-4a16-b707-736d2d51683e"
+    },
+    "mario_big_38": {
+      "__uuid__": "2b0d0b00-981f-4dde-a654-7c8d5b67df68"
+    },
+    "mario_big_39": {
+      "__uuid__": "4d3f0c5d-0ce7-4f21-9f02-b8023826e185"
+    },
+    "mario_big_4": {
+      "__uuid__": "affa149c-c1dc-4b74-8c73-82d24bb72ba3"
+    },
+    "mario_big_40": {
+      "__uuid__": "a012106a-2706-4b52-b3af-ae98943195a2"
+    },
+    "mario_big_41": {
+      "__uuid__": "a64a613e-611b-4893-89f9-f416aee8e327"
+    },
+    "mario_big_42": {
+      "__uuid__": "65c53aa9-7b99-4d70-92d3-252e44e96de7"
+    },
+    "mario_big_43": {
+      "__uuid__": "f2483c71-4624-4c98-87a7-5b80e198c826"
+    },
+    "mario_big_44": {
+      "__uuid__": "88adfa10-ea8a-4a3c-b003-0b2c28d6c6aa"
+    },
+    "mario_big_5": {
+      "__uuid__": "74b3ebb9-c73f-4eda-8b35-05d6698e713b"
+    },
+    "mario_big_6": {
+      "__uuid__": "970a4d96-d10f-41cd-acb1-3dd801defcc5"
+    },
+    "mario_big_7": {
+      "__uuid__": "08a04cd2-d791-4ee6-9ef5-ca1f58182023"
+    },
+    "mario_big_8": {
+      "__uuid__": "5c9a73bc-1685-421a-b0a7-85473fa3d8ee"
+    },
+    "mario_big_9": {
+      "__uuid__": "5bb8dcfa-455e-4886-9b0d-4d8431e7d4cf"
+    }
+  }
+}

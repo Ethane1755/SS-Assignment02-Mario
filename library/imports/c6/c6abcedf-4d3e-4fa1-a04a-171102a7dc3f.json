@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "mario_small_22",
+    "texture": "32a81023-9e23-4131-98e8-4882acd6805c",
+    "atlas": "4554ad97-57ac-4635-8482-292f6fe9256c",
+    "rect": [
+      73,
+      1,
+      16,
+      16
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      16,
+      16
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

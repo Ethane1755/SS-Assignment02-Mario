@@ -1,0 +1,28 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "yellow_font",
+    "texture": "59c52849-9286-4218-9915-ef9175afdc26",
+    "atlas": "",
+    "rect": [
+      0,
+      0,
+      71,
+      58
+    ],
+    "offset": [
+      -0.5,
+      7
+    ],
+    "originalSize": [
+      72,
+      72
+    ],
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

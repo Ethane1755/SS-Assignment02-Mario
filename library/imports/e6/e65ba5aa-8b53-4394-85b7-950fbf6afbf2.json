@@ -1,0 +1,23 @@
+{
+  "__type__": "cc.SpriteAtlas",
+  "_name": "Goomba.plist",
+  "_objFlags": 0,
+  "_native": "",
+  "_spriteFrames": {
+    "Goomba_0": {
+      "__uuid__": "48dbee95-ea9f-470e-8230-b2ca8d1136a9"
+    },
+    "Goomba_1": {
+      "__uuid__": "cfebfc84-f821-40e5-bfc6-fc2d85911921"
+    },
+    "Goomba_2": {
+      "__uuid__": "adf7156e-e8fa-4404-ba0f-e6b6f374b050"
+    },
+    "Goomba_3": {
+      "__uuid__": "360431e3-9c08-422b-a814-63fffc32a123"
+    },
+    "Goomba_4": {
+      "__uuid__": "1c480eb3-870b-4bdd-a457-00faf1358a0b"
+    }
+  }
+}

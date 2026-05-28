@@ -1,0 +1,29 @@
+{
+  "__type__": "cc.SpriteFrame",
+  "content": {
+    "name": "mario_big_32",
+    "texture": "5e20910f-1fcf-487b-88c3-2d985f05e4a8",
+    "atlas": "27768aaa-cb89-44a0-ae51-288385d51415",
+    "rect": [
+      161,
+      75,
+      20,
+      34
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "originalSize": [
+      20,
+      34
+    ],
+    "rotated": 1,
+    "capInsets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

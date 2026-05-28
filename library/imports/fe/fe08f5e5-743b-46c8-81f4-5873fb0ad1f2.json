@@ -1,0 +1,281 @@
+{
+  "__type__": "cc.SpriteAtlas",
+  "_name": "items.plist",
+  "_objFlags": 0,
+  "_native": "",
+  "_spriteFrames": {
+    "items_0": {
+      "__uuid__": "207049ad-4576-47ee-9706-7f312a7c971b"
+    },
+    "items_1": {
+      "__uuid__": "beeef6a1-973e-471d-99b8-878052e92cec"
+    },
+    "items_10": {
+      "__uuid__": "2ddc51c7-3d6b-4de1-8ac2-9d43cd76117b"
+    },
+    "items_11": {
+      "__uuid__": "adf9ddfd-9229-44e3-b1db-2f6664966fe8"
+    },
+    "items_12": {
+      "__uuid__": "30bad32f-db4c-498d-a2a9-c5a99639d896"
+    },
+    "items_13": {
+      "__uuid__": "515d475a-fc1c-4948-ba3e-33a4da6f9dc4"
+    },
+    "items_14": {
+      "__uuid__": "221617ee-a76a-49da-8161-3c8d81eb6918"
+    },
+    "items_15": {
+      "__uuid__": "bb400df8-3864-42f6-b3d0-fa4abe477942"
+    },
+    "items_16": {
+      "__uuid__": "67e64637-e772-4c1f-9054-2886f7d11299"
+    },
+    "items_17": {
+      "__uuid__": "0272280d-7480-408c-812d-9023b9d84162"
+    },
+    "items_18": {
+      "__uuid__": "d2c53b6f-d8e6-47af-b387-9096a3dde3a0"
+    },
+    "items_19": {
+      "__uuid__": "c78199ba-d999-4fe3-8bd2-c6baa44b7e50"
+    },
+    "items_2": {
+      "__uuid__": "9aab1a9d-5756-4b0c-998f-36c32ba7018c"
+    },
+    "items_20": {
+      "__uuid__": "dc588692-f3a6-4ce2-adc9-6fca101d32bb"
+    },
+    "items_21": {
+      "__uuid__": "5ff0ea8c-ce5d-496d-a8cd-57ef56d3598d"
+    },
+    "items_22": {
+      "__uuid__": "5552ea33-5d6f-420a-b063-8c8c23cf1ace"
+    },
+    "items_23": {
+      "__uuid__": "d4a1b828-bae7-4a28-a3df-4c8754804b0d"
+    },
+    "items_24": {
+      "__uuid__": "172dbdac-fd28-4f5a-bff3-ab6997ea44cf"
+    },
+    "items_25": {
+      "__uuid__": "cc84d18e-e000-4860-8c60-5ffbb70cf997"
+    },
+    "items_26": {
+      "__uuid__": "ce44c658-174d-432e-b0a5-548f96329a23"
+    },
+    "items_27": {
+      "__uuid__": "f192b763-0722-4987-9609-504a27230e89"
+    },
+    "items_28": {
+      "__uuid__": "ffe64b96-ee5b-49e1-b89e-edaba79aaa04"
+    },
+    "items_29": {
+      "__uuid__": "626298c2-34bc-4565-823f-8eb0c0c1cfdc"
+    },
+    "items_3": {
+      "__uuid__": "499ad987-0577-4399-a0a5-a70a7ca91c9b"
+    },
+    "items_30": {
+      "__uuid__": "a846a8af-f743-42bb-864f-8a9f81c830e0"
+    },
+    "items_31": {
+      "__uuid__": "41a9d6a7-732c-4150-8eeb-652705281fd1"
+    },
+    "items_32": {
+      "__uuid__": "dedeb98a-25b6-4baf-b12c-12405cf25b09"
+    },
+    "items_33": {
+      "__uuid__": "b180ae2d-542c-4c24-b690-25e3fcac1707"
+    },
+    "items_34": {
+      "__uuid__": "97551d78-af30-428c-bfbe-572cfe004fbc"
+    },
+    "items_35": {
+      "__uuid__": "ba466085-184b-475f-bdb8-52a4883a8f68"
+    },
+    "items_36": {
+      "__uuid__": "6d8254e3-d4ad-4c91-be77-f31fbbacd2d3"
+    },
+    "items_37": {
+      "__uuid__": "aa06d058-1d83-4daf-9f7d-85e64678e21d"
+    },
+    "items_38": {
+      "__uuid__": "46b26d73-2c75-44a4-a53e-5a2eb99514c0"
+    },
+    "items_39": {
+      "__uuid__": "76288933-4325-43ad-b5f4-d6d33d8f3048"
+    },
+    "items_4": {
+      "__uuid__": "8435cc00-be73-46c3-9390-cc312ab58889"
+    },
+    "items_40": {
+      "__uuid__": "63cc4199-90a7-4bc5-89b3-b8d2949ff351"
+    },
+    "items_41": {
+      "__uuid__": "da6d82c5-029d-45e9-88f8-33b166a99eac"
+    },
+    "items_42": {
+      "__uuid__": "c2b6401f-218a-40e8-b697-332dcb401596"
+    },
+    "items_43": {
+      "__uuid__": "02f1fa45-3b63-45fc-a842-2d5f77f8d75a"
+    },
+    "items_44": {
+      "__uuid__": "3264124d-cff1-4543-adb1-d1e702e5f9a4"
+    },
+    "items_45": {
+      "__uuid__": "5aa7b4db-d010-4459-b7b4-f0036c8630af"
+    },
+    "items_46": {
+      "__uuid__": "c43e9913-88ba-4bf7-892f-07e5e278d5c9"
+    },
+    "items_47": {
+      "__uuid__": "1b40ab94-ae92-4cec-a7b5-4f5734319b5d"
+    },
+    "items_48": {
+      "__uuid__": "db3ddb46-387c-4059-a2f5-06ad42b2e6de"
+    },
+    "items_49": {
+      "__uuid__": "d3c81142-1385-4eb7-859a-6942a96ac301"
+    },
+    "items_5": {
+      "__uuid__": "03232162-b9a9-4cd0-b3e6-c74db1206d1f"
+    },
+    "items_50": {
+      "__uuid__": "6f5241ea-cbeb-463c-a709-c54f11118fa6"
+    },
+    "items_51": {
+      "__uuid__": "c9b3be46-0e00-497f-b75f-1688c8b0c220"
+    },
+    "items_52": {
+      "__uuid__": "38bf4504-1304-495d-8a0f-47ac40493b69"
+    },
+    "items_53": {
+      "__uuid__": "a7c49f07-cb0a-4d59-a987-5de1bfc1f946"
+    },
+    "items_54": {
+      "__uuid__": "34c2e727-c93d-4480-bd41-72ba35c6ec2e"
+    },
+    "items_55": {
+      "__uuid__": "5f3be5da-73de-4e6b-b5e0-601548320707"
+    },
+    "items_56": {
+      "__uuid__": "c33fd71b-3adb-4715-b3b2-16022e09a73e"
+    },
+    "items_57": {
+      "__uuid__": "0481a9a7-b49f-4527-80ce-f0d083037577"
+    },
+    "items_58": {
+      "__uuid__": "25915bf4-b977-4940-bf04-0465beb1e0aa"
+    },
+    "items_59": {
+      "__uuid__": "0ce155cc-6249-443a-bef5-114280e9f767"
+    },
+    "items_6": {
+      "__uuid__": "434eb1cb-8f4e-41e0-a4fb-752cbd3394ed"
+    },
+    "items_60": {
+      "__uuid__": "4b3dfe8f-72e7-45ad-88b0-2e5c3394709b"
+    },
+    "items_61": {
+      "__uuid__": "fd4cb9bf-4f5e-4a17-a002-8eff8931c800"
+    },
+    "items_62": {
+      "__uuid__": "89a32351-a7a7-4f55-8e5b-da0b394a7c04"
+    },
+    "items_63": {
+      "__uuid__": "e1f2f89b-beef-43ad-9074-db0d2b2e0a16"
+    },
+    "items_64": {
+      "__uuid__": "faf8457f-fde8-4d28-9fe7-52b058a53b68"
+    },
+    "items_65": {
+      "__uuid__": "496b3c8f-2b89-4dde-baae-5529b55cafc3"
+    },
+    "items_66": {
+      "__uuid__": "0eac2b0a-226d-44b7-9efa-28b2c726dcdb"
+    },
+    "items_67": {
+      "__uuid__": "2ceb917f-2153-469a-9b76-06eb88251ca0"
+    },
+    "items_68": {
+      "__uuid__": "91c985f1-464c-4237-9169-61f6ae42271f"
+    },
+    "items_69": {
+      "__uuid__": "d2dedcf7-efb6-4c37-9b3d-5f5e90b3bc90"
+    },
+    "items_7": {
+      "__uuid__": "823a7f6d-c3a4-4ed8-892c-a94ada92e2c6"
+    },
+    "items_70": {
+      "__uuid__": "d802aa14-daec-4301-ba48-7c1e648c18f0"
+    },
+    "items_71": {
+      "__uuid__": "4e27afe8-0342-4123-bd62-637fc9713376"
+    },
+    "items_72": {
+      "__uuid__": "1d5d86c8-489b-4d3c-9eff-208ed7b7e01c"
+    },
+    "items_73": {
+      "__uuid__": "832d176e-0396-4b4e-8200-324ee4d623bf"
+    },
+    "items_74": {
+      "__uuid__": "5756791c-2a45-4524-aed1-6b297e02c325"
+    },
+    "items_75": {
+      "__uuid__": "9463c40c-7c89-4bd9-9582-4cdbdc019284"
+    },
+    "items_76": {
+      "__uuid__": "71a41c4d-b2be-4125-86e9-77ac150e42e4"
+    },
+    "items_77": {
+      "__uuid__": "0b8630c1-49ff-41e1-b541-ae0ef31fb5dd"
+    },
+    "items_78": {
+      "__uuid__": "f8c1a6c2-b9c1-46e0-a76f-6ff861c534b3"
+    },
+    "items_79": {
+      "__uuid__": "f6b953a0-1785-42af-a989-db4e89596b3d"
+    },
+    "items_8": {
+      "__uuid__": "58ca24f2-1c03-4e84-bcc8-e8ae317b9b97"
+    },
+    "items_80": {
+      "__uuid__": "7bc8b0a0-9c14-408d-b0f4-79ba97963a40"
+    },
+    "items_81": {
+      "__uuid__": "4e8f19eb-e730-466d-b8c5-2ec02c9fbf76"
+    },
+    "items_82": {
+      "__uuid__": "75e34e66-8bd5-4b79-b7d4-f32354495c13"
+    },
+    "items_83": {
+      "__uuid__": "54e835e3-c786-49c7-aecc-19a38922676e"
+    },
+    "items_84": {
+      "__uuid__": "1237bbd4-a1ff-4813-8eb6-fa16033c1852"
+    },
+    "items_85": {
+      "__uuid__": "eaeb17a8-580b-49b3-a255-cd46979248e7"
+    },
+    "items_86": {
+      "__uuid__": "40b5f75a-fce1-405e-8c65-9aa74fbcce35"
+    },
+    "items_87": {
+      "__uuid__": "0fc98811-15a6-46a7-b34c-d143f0df9c9a"
+    },
+    "items_88": {
+      "__uuid__": "cfd7c829-ebf7-4810-81e8-72f405274a63"
+    },
+    "items_89": {
+      "__uuid__": "0cd12528-0478-4a10-a366-913d44632e22"
+    },
+    "items_9": {
+      "__uuid__": "22a942db-1630-4552-a45e-616093dbd834"
+    },
+    "items_90": {
+      "__uuid__": "bdc0ac54-d717-4639-a29c-0ca48e8c8be3"
+    }
+  }
+}

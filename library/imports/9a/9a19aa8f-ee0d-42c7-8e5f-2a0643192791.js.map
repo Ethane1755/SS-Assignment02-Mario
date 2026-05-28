@@ -1,0 +1,1 @@
+{"version":3,"sources":["assets/migration/use_reversed_rotateTo.js"],"names":["cc","RotateTo","_reverse"],"mappings":";;;;;;AAAAA,EAAE,CAACC,QAAH,CAAYC,QAAZ,GAAuB,IAAvB","sourceRoot":"/","sourcesContent":["cc.RotateTo._reverse = true;\n"]}
